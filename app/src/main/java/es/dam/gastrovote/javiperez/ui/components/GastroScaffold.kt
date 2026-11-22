@@ -29,6 +29,11 @@ internal fun GastroScaffold(
     modifier: Modifier = Modifier,
     showBanner: Boolean = true,
     scrollable: Boolean = false,
+    topBarHasBackArrow: Boolean = false,
+    topBarHasOptions: Boolean = false,
+    activityName: String,
+    onGoBack: () -> Unit = {},
+    moreOptions: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
     val scrollState = rememberScrollState()
@@ -43,9 +48,11 @@ internal fun GastroScaffold(
             )
     ) {
         TopBar(
-            sectionTitle = "Test", // Mocked for the moment for testing purposes
-            hasBackArrow = true,
-            hasOptions = true
+            sectionTitle = activityName,
+            hasBackArrow = topBarHasBackArrow,
+            hasOptions = topBarHasOptions,
+            onGoBack = onGoBack,
+            moreOptions = moreOptions
         )
 
 

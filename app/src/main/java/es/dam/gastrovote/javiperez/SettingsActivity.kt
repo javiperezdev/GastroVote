@@ -14,7 +14,7 @@ class SettingsActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             GastroVoteTheme {
-                SettingsScreen()
+                SettingsScreen(onGoBack = { finish() })
             }
         }
     }

@@ -2,6 +2,8 @@ package es.dam.gastrovote.javiperez.ui.review
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.domain.model.Tapa
 import es.dam.gastrovote.javiperez.domain.model.TapaSize
 import es.dam.gastrovote.javiperez.ui.components.GastroScaffold
@@ -43,11 +45,15 @@ internal fun ReviewScreen(
     onRatingChange: (Int) -> Unit,
     ratingComment: String,
     modifier: Modifier = Modifier,
+    onGoBack: () -> Unit = {},
 ) {
     GastroScaffold(
         modifier = modifier,
         scrollable = true,
-        showBanner = false
+        showBanner = false,
+        topBarHasBackArrow = true,
+        activityName = stringResource(R.string.screen_review),
+        onGoBack = onGoBack
     ) {
 
         ReviewForm(

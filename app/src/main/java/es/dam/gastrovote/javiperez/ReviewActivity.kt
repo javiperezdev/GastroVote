@@ -15,7 +15,10 @@ class ReviewActivity : ComponentActivity() {
         setContent {
             val barId = intent.getIntExtra("BAR_ID", 0)
             GastroVoteTheme() {
-                ReviewRoute(bar = BarRepository().bars[barId])
+                ReviewRoute(
+                    bar = BarRepository().bars[barId],
+                    onGoBack = { finish() }
+                )
             }
         }
     }

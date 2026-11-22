@@ -15,7 +15,7 @@ class RutaActivity : ComponentActivity() {
         setContent {
             val bars = BarRepository().bars
             GastroVoteTheme() {
-                RutaScreen(bars = bars)
+                RutaScreen(bars = bars, onGoBack = { finish() })
             }
         }
     }

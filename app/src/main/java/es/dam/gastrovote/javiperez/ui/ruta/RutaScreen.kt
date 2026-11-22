@@ -6,7 +6,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.domain.model.Bar
 import es.dam.gastrovote.javiperez.ui.components.GastroScaffold
 import es.dam.gastrovote.javiperez.ui.ruta.components.BarCard
@@ -14,11 +16,15 @@ import es.dam.gastrovote.javiperez.ui.ruta.components.BarCard
 @Composable
 internal fun RutaScreen(
     bars: List<Bar>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onGoBack: () -> Unit = {}
 ) {
     GastroScaffold(
         modifier = modifier,
-        showBanner = false
+        showBanner = false,
+        topBarHasBackArrow = true,
+        activityName = stringResource(R.string.screen_ruta),
+        onGoBack = onGoBack
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),

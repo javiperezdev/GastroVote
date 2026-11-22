@@ -14,7 +14,7 @@ class BarActivity : ComponentActivity() {
         setContent {
             val barId = intent.getIntExtra("BAR_ID", 0)
             GastroVoteTheme() {
-                BarScreen(barId = barId)
+                BarScreen(barId = barId, onGoBack = { finish() })
             }
         }
     }

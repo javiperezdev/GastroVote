@@ -30,7 +30,8 @@ import es.dam.gastrovote.javiperez.ui.mapRatingToComment
 @Composable
 fun ReviewRoute(
     bar: Bar,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onGoBack: () -> Unit = {},
 ) {
 
     val activity = LocalActivity.current
@@ -155,7 +156,10 @@ fun ReviewRoute(
             newRating -> rating = newRating
         },
         ratingComment = stringResource(mapRatingToComment(rating)),
-        modifier = modifier
+        modifier = modifier,
+        onGoBack = {
+            if (hasUnsavedData) showDiscardDialog = true else onGoBack()
+        }
     )
 
     if (showDiscardDialog) {

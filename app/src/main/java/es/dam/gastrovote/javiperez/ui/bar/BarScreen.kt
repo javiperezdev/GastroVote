@@ -43,12 +43,16 @@ import es.dam.gastrovote.javiperez.ui.review.components.TapaCard
 @Composable
 internal fun BarScreen(
     modifier: Modifier = Modifier,
-    barId: Int
+    barId: Int,
+    onGoBack: () -> Unit = {}
 ) {
     GastroScaffold(
         modifier = modifier,
         scrollable = true,
-        showBanner = false
+        showBanner = false,
+        topBarHasBackArrow = true,
+        activityName = stringResource(R.string.screen_bar),
+        onGoBack = onGoBack
     ) {
         val bar = BarRepository().bars[barId]
         val locale = LocalConfiguration.current.locales[0] // Get the first country selected in the device

@@ -17,12 +17,15 @@ import es.dam.gastrovote.javiperez.ui.components.GastroScaffold
 import es.dam.gastrovote.javiperez.ui.components.GastroSwitch
 
 @Composable
-internal fun SettingsScreen() {
+internal fun SettingsScreen(onGoBack: () -> Unit = {}) {
     var notificationsEnabled by rememberSaveable { mutableStateOf(true) }
 
     GastroScaffold(
         showBanner = false,
-        scrollable = true
+        scrollable = true,
+        topBarHasBackArrow = true,
+        activityName = stringResource(R.string.screen_settings),
+        onGoBack = onGoBack
     ) {
         FieldLabel(text = stringResource(R.string.username)) // Name has to be extracted from user preferences
         Row(
