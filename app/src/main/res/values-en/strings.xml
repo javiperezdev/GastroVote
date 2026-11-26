@@ -73,7 +73,9 @@
     <string name="home_greeting">Hello, %1$s!</string>
     <string name="home_greeting_anonymous">Hello!</string>
     <string name="see_route">See the ruta</string>
-    <string name="wifi_connected">* Connected to wifi</string>
+    <string name="wifi_connected">Connected to wifi</string>
+    <string name="mobile_data_connected">Connected to mobile data</string>
+    <string name="no_connection">No connection</string>
     <string name="bar_call">CALL</string>
     <string name="bar_web">WEB</string>
     <string name="bar_location">LOCATION</string>
