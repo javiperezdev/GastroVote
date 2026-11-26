@@ -10,6 +10,9 @@ import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 internal fun BarPreview() {
     GastroVoteTheme {
         val bars = BarRepository().bars
-            RutaScreen(bars = bars)
+            RutaScreen(
+                bars = bars,
+                onGoBack = {}
+            )
     }
 }

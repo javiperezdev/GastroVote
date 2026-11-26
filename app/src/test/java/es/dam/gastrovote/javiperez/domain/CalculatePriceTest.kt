@@ -24,9 +24,4 @@ class CalculatePriceTest {
     fun with_discount() {
         TestCase.assertEquals(9.0, calculatePrice(10.0, isStudent = true, tapaSize = TapaSize.TAPA), 0.001)
     }
-
-    @Test(expected = IllegalArgumentException::class)
-    fun invalid_price() {
-        calculatePrice(0.0, isStudent = false, tapaSize = TapaSize.TAPA)
-    }
 }

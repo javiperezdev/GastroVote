@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -31,6 +32,7 @@ import androidx.core.net.toUri
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.ReviewActivity
 import es.dam.gastrovote.javiperez.data.BarRepository
+import es.dam.gastrovote.javiperez.data.UserPreferences
 import es.dam.gastrovote.javiperez.domain.model.TapaSize
 import es.dam.gastrovote.javiperez.ui.asString
 import es.dam.gastrovote.javiperez.ui.components.GastroButton
@@ -57,10 +59,14 @@ internal fun BarScreen(
         val bar = BarRepository().bars[barId]
         val locale = LocalConfiguration.current.locales[0] // Get the first country selected in the device
         val context = LocalContext.current
+        val preferences = remember { UserPreferences(context) }
         val shareTapa = stringResource(R.string.share_tapa, bar.tapa.name, bar.name)
         var tapaSize by rememberSaveable(bar.id) { mutableStateOf<TapaSize?>(null) }
         var tapaRating by rememberSaveable(bar.id) { mutableIntStateOf(-1) }
         var finalPrice by rememberSaveable(bar.id) { mutableDoubleStateOf(-1.0) }
+        var isFavourite by rememberSaveable(bar.id) {
+            mutableStateOf(bar.id in preferences.favouriteBars)
+        }
 
         val launcher = rememberLauncherForActivityResult(
             ActivityResultContracts.StartActivityForResult()
@@ -72,13 +78,21 @@ internal fun BarScreen(
                     IntentCompat.getSerializableExtra(it, "tapaSize", TapaSize::class.java)
                 }
                 finalPrice = result.data?.getDoubleExtra("finalPrice", -1.0) ?: -1.0
+                preferences.reviewedBars = preferences.reviewedBars + bar.id
             }
         }
 
         TapaCard(
             tapa = bar.tapa,
-            isFavourite = true, //mocked
-            onFavouriteChange = {}, // not working currently
+            isFavourite = isFavourite,
+            onFavouriteChange = {
+                isFavourite = !isFavourite
+                preferences.favouriteBars = if (isFavourite) {
+                    preferences.favouriteBars + bar.id
+                } else {
+                    preferences.favouriteBars - bar.id
+                }
+            },
         )
 
         Column(

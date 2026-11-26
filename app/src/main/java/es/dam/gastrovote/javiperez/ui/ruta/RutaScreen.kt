@@ -17,7 +17,9 @@ import es.dam.gastrovote.javiperez.ui.ruta.components.BarCard
 internal fun RutaScreen(
     bars: List<Bar>,
     modifier: Modifier = Modifier,
-    onGoBack: () -> Unit = {}
+    reviewedBars: Set<Int> = emptySet(),
+    favouriteBars: Set<Int> = emptySet(),
+    onGoBack: () -> Unit
 ) {
     GastroScaffold(
         modifier = modifier,
@@ -31,7 +33,11 @@ internal fun RutaScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(bars) { bar ->
-                BarCard(bar, true, true)
+                BarCard(
+                    bar = bar,
+                    isFavourite = bar.id in favouriteBars,
+                    isReviewed = bar.id in reviewedBars
+                )
             }
         }
     }
