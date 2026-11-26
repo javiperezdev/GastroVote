@@ -13,12 +13,15 @@ internal fun GastroButton(
     buttonContent: String,
     onClick: () -> Unit,
     color: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+
 ) {
     Button(
         onClick = onClick,
         modifier = modifier,
-        colors = ButtonDefaults.buttonColors(color)
+        colors = ButtonDefaults.buttonColors(color),
+        enabled = enabled
     ) {
         Text(
             text = buttonContent,

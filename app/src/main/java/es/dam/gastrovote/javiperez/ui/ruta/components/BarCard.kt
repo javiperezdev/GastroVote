@@ -30,7 +30,7 @@ import kotlin.jvm.java
 internal fun BarCard(
     bar: Bar,
     isFavourite: Boolean,
-    isReviewed: Boolean
+    isReviewed: Boolean,
 ) {
     GastroCard {
 

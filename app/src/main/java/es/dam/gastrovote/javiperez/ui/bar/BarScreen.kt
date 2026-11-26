@@ -46,7 +46,8 @@ import es.dam.gastrovote.javiperez.ui.review.components.TapaCard
 internal fun BarScreen(
     modifier: Modifier = Modifier,
     barId: Int,
-    onGoBack: () -> Unit = {}
+    onGoBack: () -> Unit,
+    isConnected: Boolean
 ) {
     GastroScaffold(
         modifier = modifier,
@@ -101,6 +102,8 @@ internal fun BarScreen(
         ) {
 
             SummaryLine("${bar.address} - ${bar.phone}")
+            SummaryLine(stringResource(R.string.bar_web_offline))
+
 
             Column {
                 Row(
@@ -125,7 +128,8 @@ internal fun BarScreen(
                             val intent = Intent(Intent.ACTION_VIEW)
                             intent.data = bar.web.toUri()
                             context.startActivity(intent)
-                        }
+                        },
+                        enabled = isConnected
                     )
                 }
 

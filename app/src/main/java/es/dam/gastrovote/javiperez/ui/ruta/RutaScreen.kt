@@ -36,7 +36,7 @@ internal fun RutaScreen(
                 BarCard(
                     bar = bar,
                     isFavourite = bar.id in favouriteBars,
-                    isReviewed = bar.id in reviewedBars
+                    isReviewed = bar.id in reviewedBars,
                 )
             }
         }

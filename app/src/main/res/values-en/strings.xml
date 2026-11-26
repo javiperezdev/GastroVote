@@ -78,6 +78,7 @@
     <string name="no_connection">No connection</string>
     <string name="bar_call">CALL</string>
     <string name="bar_web">WEB</string>
+    <string name="bar_web_offline">No connection: the bar\'s website will not be available</string>
     <string name="bar_location">LOCATION</string>
     <string name="bar_share">SHARE</string>
     <string name="share_tapa">I am trying the tapa %1$s at %2$s with GastroVote</string>

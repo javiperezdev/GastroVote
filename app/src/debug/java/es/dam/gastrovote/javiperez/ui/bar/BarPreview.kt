@@ -8,6 +8,10 @@ import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 @Composable
 internal fun BarPreview() {
     GastroVoteTheme {
-        BarScreen(barId = 1)
+        BarScreen(
+            barId = 1,
+            onGoBack = {},
+            isConnected = false
+        )
     }
 }

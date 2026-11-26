@@ -34,7 +34,6 @@ import es.dam.gastrovote.javiperez.ui.components.GastroButton
 import es.dam.gastrovote.javiperez.ui.components.GastroScaffold
 import es.dam.gastrovote.javiperez.ui.components.RouteProgress
 import es.dam.gastrovote.javiperez.utils.ConnectionType
-import es.dam.gastrovote.javiperez.utils.getConnectionType
 
 
 @Composable
@@ -42,6 +41,7 @@ internal fun HomeScreen(
     username: String,
     reviewedCount: Int,
     totalBars: Int,
+    connectionType: ConnectionType,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -50,7 +50,6 @@ internal fun HomeScreen(
         context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
     }
     var showAboutDialog by rememberSaveable { mutableStateOf(false) }
-    val connectionType = getConnectionType(context)
     var connectionIcon by rememberSaveable { mutableIntStateOf(R.drawable.no_wifi) }
     var connectionText by rememberSaveable { mutableIntStateOf(R.string.no_connection) }
 

@@ -12,11 +12,16 @@ import es.dam.gastrovote.javiperez.data.BarRepository
 import es.dam.gastrovote.javiperez.data.UserPreferences
 import es.dam.gastrovote.javiperez.ui.home.HomeScreen
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
+import es.dam.gastrovote.javiperez.utils.getConnectionType
+import es.dam.gastrovote.javiperez.utils.ConnectionType
+
 
 class MainActivity : ComponentActivity() {
     private lateinit var preferences: UserPreferences
     private var username by mutableStateOf("")
     private var reviewedCount by mutableIntStateOf(0)
+    private var connectionType by mutableStateOf(ConnectionType.NONE)
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,7 +33,8 @@ class MainActivity : ComponentActivity() {
                 HomeScreen(
                     username = username,
                     reviewedCount = reviewedCount,
-                    totalBars = totalBars
+                    totalBars = totalBars,
+                    connectionType = connectionType
                 )
             }
         }
@@ -36,6 +42,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        connectionType = getConnectionType(this)
         username = preferences.username
         reviewedCount = preferences.reviewedBars.size
     }

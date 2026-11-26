@@ -78,6 +78,7 @@
     <string name="no_connection">Sin conexión</string>
     <string name="bar_call">LLAMAR</string>
     <string name="bar_web">WEB</string>
+    <string name="bar_web_offline">Sin conexión: la web del bar no estará disponible</string>
     <string name="bar_location">UBICACIÓN</string>
     <string name="bar_share">COMPARTIR</string>
     <string name="share_tapa">Estoy probando la tapa %1$s en %2$s con GastroVote</string>
