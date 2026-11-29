@@ -104,4 +104,7 @@
     <string name="app_author">Francisco Javier Pérez Pastor</string>
     <string name="share_app">Prueba GastroVote, la app para votar las tapas de la ruta</string>
     <string name="close">Cerrar</string>
+    <string name="notification_channel_name">Notificaciones</string>
+    <string name="notification_review_progress">Llevas %1$d de %2$d bares</string>
+    <string name="notification_route_completed">¡Ruta completada!</string>
 </resources>

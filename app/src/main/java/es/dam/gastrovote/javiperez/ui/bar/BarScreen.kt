@@ -1,6 +1,7 @@
 package es.dam.gastrovote.javiperez.ui.bar
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.content.Intent.ACTION_SEND
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -41,6 +42,7 @@ import es.dam.gastrovote.javiperez.ui.components.SectionTitle
 import es.dam.gastrovote.javiperez.ui.components.SummaryLine
 import es.dam.gastrovote.javiperez.ui.mapRatingToComment
 import es.dam.gastrovote.javiperez.ui.review.components.TapaCard
+import es.dam.gastrovote.javiperez.utils.showNotification
 
 @Composable
 internal fun BarScreen(
@@ -79,7 +81,11 @@ internal fun BarScreen(
                     IntentCompat.getSerializableExtra(it, "tapaSize", TapaSize::class.java)
                 }
                 finalPrice = result.data?.getDoubleExtra("finalPrice", -1.0) ?: -1.0
+                val alreadyReviewed = bar.id in preferences.reviewedBars
                 preferences.reviewedBars = preferences.reviewedBars + bar.id
+                if (!alreadyReviewed && preferences.notificationsEnabled) {
+                    notifyReview(context, bar.id, preferences.reviewedBars.size, BarRepository().bars.size)
+                }
             }
         }
 
@@ -209,5 +215,23 @@ internal fun BarScreen(
                 }
             )
         }
+    }
+}
+
+private fun notifyReview(context: Context, barId: Int, reviewed: Int, total: Int) {
+    if (reviewed == total) {
+        showNotification(
+            context,
+            context.getString(R.string.notification_route_completed),
+            "",
+            barId
+        )
+    } else {
+        showNotification(
+            context,
+            context.getString(R.string.review_pulbished),
+            context.getString(R.string.notification_review_progress, reviewed, total),
+            barId
+        )
     }
 }

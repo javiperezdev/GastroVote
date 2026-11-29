@@ -104,4 +104,7 @@
     <string name="app_author">Francisco Javier Pérez Pastor</string>
     <string name="share_app">Try GastroVote, the app to rate the tapas on the ruta</string>
     <string name="close">Close</string>
+    <string name="notification_channel_name">Notifications</string>
+    <string name="notification_review_progress">You\'ve reviewed %1$d of %2$d bars</string>
+    <string name="notification_route_completed">Ruta completed!</string>
 </resources>
