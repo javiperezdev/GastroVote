@@ -17,7 +17,7 @@ class BarRepository {
             ),
             phone = "+34 968 21 45 67",
             address = "Calle Mayor, 12, 30001 Murcia",
-            web = "https://latabernadelpuerto.es"
+            web = "https://puertademurciarestaurante.es/"
         ),
         Bar(
             id = 2,
@@ -31,7 +31,7 @@ class BarRepository {
             ),
             phone = "+34 968 22 18 90",
             address = "Plaza de las Flores, 5, 30004 Murcia",
-            web = "https://elrinconmurciano.es"
+            web = "https://puertademurciarestaurante.es/"
         ),
         Bar(
             id = 3,
@@ -45,7 +45,7 @@ class BarRepository {
             ),
             phone = "+34 968 23 56 71",
             address = "Calle Jara Carrillo, 8, 30001 Murcia",
-            web = "https://casacarmela.es"
+            web = "https://puertademurciarestaurante.es/"
         ),
         Bar(
             id = 4,
@@ -59,7 +59,7 @@ class BarRepository {
             ),
             phone = "+34 968 24 09 32",
             address = "Avenida de la Libertad, 14, 30009 Murcia",
-            web = "https://laesquinadelsabor.es"
+            web = "https://puertademurciarestaurante.es/"
         ),
         Bar(
             id = 5,
@@ -73,7 +73,7 @@ class BarRepository {
             ),
             phone = "+34 968 25 63 44",
             address = "Calle Sagasta, 21, 30001 Murcia",
-            web = "https://mesonlosolivos.es"
+            web = "https://puertademurciarestaurante.es/"
         ),
         Bar(
             id = 6,
@@ -87,7 +87,7 @@ class BarRepository {
             ),
             phone = "+34 968 26 77 15",
             address = "Plaza San Juan, 3, 30003 Murcia",
-            web = "https://elpatiodelaabuela.es"
+            web = "https://puertademurciarestaurante.es/"
         ),
         Bar(
             id = 7,
@@ -101,7 +101,7 @@ class BarRepository {
             ),
             phone = "+34 968 27 88 26",
             address = "Calle Victorio, 9, 30003 Murcia",
-            web = "https://bodegalacepa.es"
+            web = "https://puertademurciarestaurante.es/"
         ),
         Bar(
             id = 8,
@@ -115,7 +115,7 @@ class BarRepository {
             ),
             phone = "+34 968 28 34 58",
             address = "Paseo de Garay, 17, 30003 Murcia",
-            web = "https://elfogonmediterraneo.es"
+            web = "https://puertademurciarestaurante.es/"
         ),
     )
 }
