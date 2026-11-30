@@ -13,7 +13,7 @@ import es.dam.gastrovote.javiperez.utils.getConnectionType
 import es.dam.gastrovote.javiperez.utils.ConnectionType
 
 class BarActivity : ComponentActivity() {
-    private var isConnected by mutableStateOf(false)
+    private var connectionType by mutableStateOf(ConnectionType.NONE)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,7 +25,7 @@ class BarActivity : ComponentActivity() {
                 BarScreen(
                     barId = barId,
                     onGoBack = { finish() },
-                    isConnected = isConnected
+                    connectionType = connectionType
                 )
             }
         }
@@ -33,6 +33,6 @@ class BarActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        isConnected = getConnectionType(this) != ConnectionType.NONE
+        connectionType = getConnectionType(this)
     }
 }

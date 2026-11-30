@@ -42,6 +42,7 @@ import es.dam.gastrovote.javiperez.ui.components.SectionTitle
 import es.dam.gastrovote.javiperez.ui.components.SummaryLine
 import es.dam.gastrovote.javiperez.ui.mapRatingToComment
 import es.dam.gastrovote.javiperez.ui.review.components.TapaCard
+import es.dam.gastrovote.javiperez.utils.ConnectionType
 import es.dam.gastrovote.javiperez.utils.showNotification
 
 @Composable
@@ -49,7 +50,7 @@ internal fun BarScreen(
     modifier: Modifier = Modifier,
     barId: Int,
     onGoBack: () -> Unit,
-    isConnected: Boolean
+    connectionType: ConnectionType
 ) {
     GastroScaffold(
         modifier = modifier,
@@ -108,7 +109,15 @@ internal fun BarScreen(
         ) {
 
             SummaryLine("${bar.address} - ${bar.phone}")
-            SummaryLine(stringResource(R.string.bar_web_offline))
+            SummaryLine(
+                stringResource(
+                    when (connectionType) {
+                        ConnectionType.WIFI -> R.string.wifi_connected
+                        ConnectionType.MOBILE -> R.string.mobile_data_connected
+                        ConnectionType.NONE -> R.string.bar_web_offline
+                    }
+                )
+            )
 
 
             Column {
@@ -123,7 +132,9 @@ internal fun BarScreen(
                         onClick = {
                             val intent = Intent(Intent.ACTION_DIAL)
                             intent.data = "tel:${bar.phone}".toUri()
-                            context.startActivity(intent)
+                            if (intent.resolveActivity(context.packageManager) != null) {
+                                context.startActivity(intent)
+                            }
                         }
                     )
                     GastroButton(
@@ -133,9 +144,11 @@ internal fun BarScreen(
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW)
                             intent.data = bar.web.toUri()
-                            context.startActivity(intent)
+                            if (intent.resolveActivity(context.packageManager) != null) {
+                                context.startActivity(intent)
+                            }
                         },
-                        enabled = isConnected
+                        enabled = connectionType != ConnectionType.NONE
                     )
                 }
 
@@ -150,7 +163,9 @@ internal fun BarScreen(
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW)
                             intent.data = "geo:0,0?q=${bar.address}".toUri()
-                            context.startActivity(intent)
+                            if (intent.resolveActivity(context.packageManager) != null) {
+                                context.startActivity(intent)
+                            }
                         }
                     )
                     GastroButton(
@@ -159,13 +174,15 @@ internal fun BarScreen(
                         color = MaterialTheme.colorScheme.primary,
                         onClick = {
                             val intent = Intent().apply {
-                            action = ACTION_SEND
-                            putExtra(Intent.EXTRA_TEXT, shareTapa)
-                            type = "text/plain"
-                        }
+                                action = ACTION_SEND
+                                putExtra(Intent.EXTRA_TEXT, shareTapa)
+                                type = "text/plain"
+                            }
 
-                            val shareIntent = Intent.createChooser(intent, null)
-                            context.startActivity(shareIntent)}
+                            if (intent.resolveActivity(context.packageManager) != null) {
+                                context.startActivity(Intent.createChooser(intent, null))
+                            }
+                        }
                     )
                 }
             }
