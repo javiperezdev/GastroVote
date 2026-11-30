@@ -101,6 +101,10 @@ Interacción y verificación automatizadas con `adb` (`input`, `uiautomator dump
 | 5 | Modo avión | ✅ OK | [Modo avión](docs/tests/t5_modo_avion.png) |
 | 6 | Notificaciones activadas y desactivadas | ✅ OK | [Notificación](docs/tests/t6_notificacion.png) |
 
+> Las capturas de la prueba 1 se tomaron antes de condicionar el texto de conexión de la ficha
+> (apartado 7.5): en ellas aparece «Sin conexión» aunque el emulador tenía Wi-Fi. El resto de
+> capturas corresponde a la compilación final.
+
 ### 7.1 Recorrido completo (prueba 1)
 
 Desde el inicio se pulsa «Ver la ruta», se abre un bar, se escribe la reseña (4 estrellas,
