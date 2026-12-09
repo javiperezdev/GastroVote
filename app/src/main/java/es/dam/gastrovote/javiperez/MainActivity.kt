@@ -12,7 +12,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import es.dam.gastrovote.javiperez.data.BarRepository
-import es.dam.gastrovote.javiperez.data.UserPreferences
+import es.dam.gastrovote.javiperez.data.local.UserPreferences
 import es.dam.gastrovote.javiperez.ui.home.HomeScreen
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 import es.dam.gastrovote.javiperez.utils.getConnectionType

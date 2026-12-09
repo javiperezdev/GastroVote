@@ -1,4 +1,4 @@
-package es.dam.gastrovote.javiperez.data
+package es.dam.gastrovote.javiperez.data.local
 
 import android.content.Context
 import androidx.core.content.edit

@@ -33,7 +33,7 @@ import androidx.core.net.toUri
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.ReviewActivity
 import es.dam.gastrovote.javiperez.data.BarRepository
-import es.dam.gastrovote.javiperez.data.UserPreferences
+import es.dam.gastrovote.javiperez.data.local.UserPreferences
 import es.dam.gastrovote.javiperez.domain.model.TapaSize
 import es.dam.gastrovote.javiperez.ui.asString
 import es.dam.gastrovote.javiperez.ui.components.GastroButton

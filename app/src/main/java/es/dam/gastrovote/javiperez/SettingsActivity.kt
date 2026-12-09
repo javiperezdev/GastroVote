@@ -9,7 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import es.dam.gastrovote.javiperez.data.UserPreferences
+import es.dam.gastrovote.javiperez.data.local.UserPreferences
 import es.dam.gastrovote.javiperez.ui.settings.SettingsScreen
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 
