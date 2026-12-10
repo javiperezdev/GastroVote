@@ -1,8 +1,8 @@
 package es.dam.gastrovote.javiperez.domain.model
 
 data class Tapa (
-    val id: Int,
-    val name: String,
+    val tapaId: Int,
+    val tapaName: String,
     val description: String,
     val price: Double,
     val rating: Int,

@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import es.dam.gastrovote.javiperez.data.BarRepository
+import es.dam.gastrovote.javiperez.domain.model.Bar
 import es.dam.gastrovote.javiperez.ui.review.ReviewRoute
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 
@@ -16,7 +16,7 @@ class ReviewActivity : ComponentActivity() {
             val barId = intent.getIntExtra("BAR_ID", 0)
             GastroVoteTheme() {
                 ReviewRoute(
-                    bar = BarRepository().bars[barId],
+                    bar = null as Bar, // TODO: get the bar from the database
                     onGoBack = { finish() }
                 )
             }

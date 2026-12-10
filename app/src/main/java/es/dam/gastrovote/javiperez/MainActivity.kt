@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import es.dam.gastrovote.javiperez.data.BarRepository
 import es.dam.gastrovote.javiperez.data.local.UserPreferences
+import es.dam.gastrovote.javiperez.domain.model.Bar
 import es.dam.gastrovote.javiperez.ui.home.HomeScreen
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 import es.dam.gastrovote.javiperez.utils.getConnectionType
@@ -31,13 +32,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         requestNotificationPermission()
         preferences = UserPreferences(this)
-        val totalBars = BarRepository().bars.size
         setContent {
             GastroVoteTheme {
                 HomeScreen(
                     username = username,
                     reviewedCount = reviewedCount,
-                    totalBars = totalBars,
+                    totalBars = 0, // TODO: get the bar from the database
                     connectionType = connectionType
                 )
             }

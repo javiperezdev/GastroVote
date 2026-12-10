@@ -1,11 +1,13 @@
 package es.dam.gastrovote.javiperez.ui.bar
 
+import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.Intent.ACTION_SEND
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresPermission
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,6 +36,7 @@ import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.ReviewActivity
 import es.dam.gastrovote.javiperez.data.BarRepository
 import es.dam.gastrovote.javiperez.data.local.UserPreferences
+import es.dam.gastrovote.javiperez.domain.model.Bar
 import es.dam.gastrovote.javiperez.domain.model.TapaSize
 import es.dam.gastrovote.javiperez.ui.asString
 import es.dam.gastrovote.javiperez.ui.components.GastroButton
@@ -60,11 +63,11 @@ internal fun BarScreen(
         activityName = stringResource(R.string.screen_bar),
         onGoBack = onGoBack
     ) {
-        val bar = BarRepository().bars[barId]
+        val bar = null as Bar // TODO: get the bar from the database
         val locale = LocalConfiguration.current.locales[0] // Get the first country selected in the device
         val context = LocalContext.current
         val preferences = remember { UserPreferences(context) }
-        val shareTapa = stringResource(R.string.share_tapa, bar.tapa.name, bar.name)
+        val shareTapa = stringResource(R.string.share_tapa, bar.tapa.tapaName, bar.name)
         var tapaSize by rememberSaveable(bar.id) { mutableStateOf<TapaSize?>(null) }
         var tapaRating by rememberSaveable(bar.id) { mutableIntStateOf(-1) }
         var finalPrice by rememberSaveable(bar.id) { mutableDoubleStateOf(-1.0) }
@@ -85,7 +88,7 @@ internal fun BarScreen(
                 val alreadyReviewed = bar.id in preferences.reviewedBars
                 preferences.reviewedBars = preferences.reviewedBars + bar.id
                 if (!alreadyReviewed && preferences.notificationsEnabled) {
-                    notifyReview(context, bar.id, preferences.reviewedBars.size, BarRepository().bars.size)
+                    notifyReview(context, bar.id, preferences.reviewedBars.size, 0) // Change this with a real value when data is passed from the db (is the bars size)
                 }
             }
         }
@@ -235,6 +238,7 @@ internal fun BarScreen(
     }
 }
 
+@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
 private fun notifyReview(context: Context, barId: Int, reviewed: Int, total: Int) {
     if (reviewed == total) {
         showNotification(

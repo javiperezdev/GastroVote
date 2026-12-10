@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "name": "La Taberna del Puerto",
+    "tapa": {
+      "id": 1,
+      "name": "Marinera murciana",
+      "description": "Rosquilla crujiente con ensaladilla rusa y una anchoa.",
+      "price": 3.50,
+      "rating": 4
+    },
+    "phone": "+34 968 21 45 67",
+    "address": "Calle Mayor, 12, 30001 Murcia",
+    "web": "https://puertademurciarestaurante.es/"
+  },
+  {
+    "id": 2,
+    "name": "El Rincón Murciano",
+    "tapa": {
+      "id": 2,
+      "name": "Zarangollo",
+      "description": "Revuelto tradicional de calabacín, cebolla y huevo.",
+      "price": 4.00,
+      "rating": 4
+    },
+    "phone": "+34 968 22 18 90",
+    "address": "Plaza de las Flores, 5, 30004 Murcia",
+    "web": "https://puertademurciarestaurante.es/"
+  },
+  {
+    "id": 3,
+    "name": "Casa Carmela",
+    "tapa": {
+      "id": 3,
+      "name": "Croqueta de jamón ibérico",
+      "description": "Croqueta casera de bechamel cremosa con jamón ibérico.",
+      "price": 2.80,
+      "rating": 5
+    },
+    "phone": "+34 968 23 56 71",
+    "address": "Calle Jara Carrillo, 8, 30001 Murcia",
+    "web": "https://puertademurciarestaurante.es/"
+  },
+  {
+    "id": 4,
+    "name": "La Esquina del Sabor",
+    "tapa": {
+      "id": 4,
+      "name": "Tosta de solomillo",
+      "description": "Pan tostado con solomillo, queso de cabra y cebolla caramelizada.",
+      "price": 5.50,
+      "rating": 4
+    },
+    "phone": "+34 968 24 09 32",
+    "address": "Avenida de la Libertad, 14, 30009 Murcia",
+    "web": "https://puertademurciarestaurante.es/"
+  },
+  {
+    "id": 5,
+    "name": "Mesón Los Olivos",
+    "tapa": {
+      "id": 5,
+      "name": "Patatas bravas",
+      "description": "Patatas doradas acompañadas de salsa brava casera y alioli.",
+      "price": 3.00,
+      "rating": 3
+    },
+    "phone": "+34 968 25 63 44",
+    "address": "Calle Sagasta, 21, 30001 Murcia",
+    "web": "https://puertademurciarestaurante.es/"
+  },
+  {
+    "id": 6,
+    "name": "El Patio de la Abuela",
+    "tapa": {
+      "id": 6,
+      "name": "Caballito murciano",
+      "description": "Gamba rebozada en una fina capa crujiente.",
+      "price": 3.80,
+      "rating": 4
+    },
+    "phone": "+34 968 26 77 15",
+    "address": "Plaza San Juan, 3, 30003 Murcia",
+    "web": "https://puertademurciarestaurante.es/"
+  },
+  {
+    "id": 7,
+    "name": "Bodega La Cepa",
+    "tapa": {
+      "id": 7,
+      "name": "Queso al horno",
+      "description": "Queso de cabra horneado con miel y nueces.",
+      "price": 4.50,
+      "rating": 5
+    },
+    "phone": "+34 968 27 88 26",
+    "address": "Calle Victorio, 9, 30003 Murcia",
+    "web": "https://puertademurciarestaurante.es/"
+  },
+  {
+    "id": 8,
+    "name": "El Fogón Mediterráneo",
+    "tapa": {
+      "id": 8,
+      "name": "Michirones",
+      "description": "Habas secas guisadas al estilo murciano con chorizo y panceta.",
+      "price": 4.00,
+      "rating": 4
+    },
+    "phone": "+34 968 28 34 58",
+    "address": "Paseo de Garay, 17, 30003 Murcia",
+    "web": "https://puertademurciarestaurante.es/"
+  }
+]

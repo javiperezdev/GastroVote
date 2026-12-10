@@ -76,7 +76,7 @@ internal fun BarCard(
                 }
             }
 
-            SummaryLine(bar.tapa.name)
+            SummaryLine(bar.tapa.tapaName)
         }
     }
 }

@@ -35,7 +35,6 @@ import es.dam.gastrovote.javiperez.ui.components.GastroScaffold
 import es.dam.gastrovote.javiperez.ui.components.RouteProgress
 import es.dam.gastrovote.javiperez.utils.ConnectionType
 
-
 @Composable
 internal fun HomeScreen(
     username: String,

@@ -4,30 +4,29 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import es.dam.gastrovote.javiperez.data.BarRepository
 import es.dam.gastrovote.javiperez.data.local.UserPreferences
 import es.dam.gastrovote.javiperez.ui.ruta.RutaScreen
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
+import es.dam.gastrovote.javiperez.ui.ruta.RutaViewModel
 
 class RutaActivity : ComponentActivity() {
-    private lateinit var preferences: UserPreferences
-    private var reviewedBars by mutableStateOf(emptySet<Int>())
-    private var favouriteBars by mutableStateOf(emptySet<Int>())
+
+    private val viewModel: RutaViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        preferences = UserPreferences(this)
         setContent {
-            val bars = BarRepository().bars
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             GastroVoteTheme {
                 RutaScreen(
-                    bars = bars,
-                    reviewedBars = reviewedBars,
-                    favouriteBars = favouriteBars,
+                    bars = uiState.bars,
+                    reviewedBars = uiState.reviewedBars,
+                    favouriteBars = uiState.favouriteBars,
                     onGoBack = { finish() }
                 )
             }
@@ -35,8 +34,7 @@ class RutaActivity : ComponentActivity() {
     }
 
     override fun onResume() {
+        viewModel.refreshPreferences()
         super.onResume()
-        reviewedBars = preferences.reviewedBars
-        favouriteBars = preferences.favouriteBars
     }
 }

@@ -87,7 +87,7 @@ internal fun ReviewScreen(
 
         RatingSummaryCard(
             bar = bar,
-            tapa = tapa.name,
+            tapa = tapa.tapaName,
             originalPrice = originalPrice,
             liked = liked,
             finalPrice = finalPrice,

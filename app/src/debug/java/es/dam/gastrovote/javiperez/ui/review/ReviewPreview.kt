@@ -13,8 +13,8 @@ import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 @Composable
 private fun ReviewScreenPreview() {
     val tapa = Tapa(
-        id = 1,
-        name = "Marinera murciana",
+        tapaId = 1,
+        tapaName = "Marinera murciana",
         description = "Rosquilla crujiente con ensaladilla rusa y una anchoa.",
         price = 3.50,
         rating = 5

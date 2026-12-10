@@ -1,15 +1,18 @@
 package es.dam.gastrovote.javiperez.utils
 
+import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
+import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import es.dam.gastrovote.javiperez.R
 
 private const val CHANNEL_ID = "gastrovote_reviews"
 
+@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
 internal fun showNotification(context: Context, title: String, text: String, id: Int) {
     val manager = context.getSystemService(NotificationManager::class.java)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -17,7 +20,7 @@ internal fun showNotification(context: Context, title: String, text: String, id:
             NotificationChannel(
                 CHANNEL_ID,
                 context.getString(R.string.notification_channel_name),
-                NotificationManager.IMPORTANCE_MAX
+                NotificationManager.IMPORTANCE_HIGH
             )
         )
     }

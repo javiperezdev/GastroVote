@@ -41,7 +41,7 @@ internal fun TapaCard(tapa: Tapa, isFavourite: Boolean, onFavouriteChange: () ->
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = tapa.name,
+                    text = tapa.tapaName,
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
