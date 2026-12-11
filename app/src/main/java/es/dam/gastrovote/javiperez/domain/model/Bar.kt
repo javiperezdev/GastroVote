@@ -13,5 +13,6 @@ data class Bar(
     val tapa: Tapa,
     val phone: String,
     val address: String,
-    val web: String
+    val web: String,
+    val favourite: Boolean = false
 )
