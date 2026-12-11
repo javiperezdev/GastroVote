@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey
 @Entity
 data class Bar(
     @PrimaryKey(autoGenerate = true)
-    val id: Int,
+    val id: Int = 0,
     val name: String,
     @Embedded
     val tapa: Tapa,

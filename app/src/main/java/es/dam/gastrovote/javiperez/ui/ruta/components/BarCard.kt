@@ -40,7 +40,7 @@ internal fun BarCard(
             modifier = Modifier
                 .clickable(onClick = {
                     val intent = Intent(context, BarActivity::class.java)
-                    intent.putExtra("BAR_ID", bar.id - 1)
+                    intent.putExtra("BAR_ID", bar.id)
                     context.startActivity(intent)
                 })
                 .padding(12.dp)

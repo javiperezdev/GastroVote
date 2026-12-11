@@ -4,19 +4,23 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import es.dam.gastrovote.javiperez.domain.model.Bar
+import androidx.activity.viewModels
 import es.dam.gastrovote.javiperez.ui.review.ReviewRoute
+import es.dam.gastrovote.javiperez.ui.review.ReviewViewModel
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 
 class ReviewActivity : ComponentActivity() {
+    private val viewModel: ReviewViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val barId = intent.getIntExtra("BAR_ID", 0)
         setContent {
-            val barId = intent.getIntExtra("BAR_ID", 0)
-            GastroVoteTheme() {
+            GastroVoteTheme {
                 ReviewRoute(
-                    bar = null as Bar, // TODO: get the bar from the database
+                    barId = barId,
+                    viewModel = viewModel,
                     onGoBack = { finish() }
                 )
             }

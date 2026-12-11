@@ -12,7 +12,6 @@ internal fun getJsonBars(context: Context): List<Bar> {
         val o = array.getJSONObject(i)
         val tapaObj = o.getJSONObject("tapa")
         Bar(
-            id = o.getInt("id"),
             name = o.getString("name"),
             tapa = Tapa(
                 tapaId = tapaObj.getInt("id"),

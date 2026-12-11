@@ -10,55 +10,36 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableDoubleStateOf
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import es.dam.gastrovote.javiperez.R
-import es.dam.gastrovote.javiperez.domain.calculatePrice
-import es.dam.gastrovote.javiperez.domain.model.Bar
-import es.dam.gastrovote.javiperez.domain.model.TapaSize
 import es.dam.gastrovote.javiperez.ui.mapRatingToComment
-
 
 @Composable
 fun ReviewRoute(
-    bar: Bar,
+    barId: Int,
+    viewModel: ReviewViewModel,
     modifier: Modifier = Modifier,
     onGoBack: () -> Unit = {},
 ) {
+    LaunchedEffect(barId) { // Only executes once and when barId changes
+        viewModel.loadBar(barId)
+    }
+
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val bar = uiState.bar ?: return
 
     val activity = LocalActivity.current
     val tapa = bar.tapa
     val originalPrice = tapa.price
 
-    var finalPrice by rememberSaveable(bar.id) { mutableDoubleStateOf(-1.0) }
-    var liked by rememberSaveable(bar.id) { mutableStateOf(false) }
-    var isStudent by rememberSaveable(bar.id) { mutableStateOf(false) }
-
-    var selectedSize by rememberSaveable(bar.id) { mutableStateOf(TapaSize.TAPA) }
-    var rating by rememberSaveable(bar.id) { mutableIntStateOf(0) }
-    var qualityPrice by rememberSaveable(bar.id) {mutableFloatStateOf(5f) }
-
-    var vegetarian by rememberSaveable(bar.id) { mutableStateOf(false) }
-    var glutenFree by rememberSaveable(bar.id) { mutableStateOf(false) }
-    var spicy by rememberSaveable(bar.id) { mutableStateOf(false) }
-    var comment by rememberSaveable(bar.id) { mutableStateOf("") }
-
-    var showClearDialog by rememberSaveable { mutableStateOf(false) }
-    var showDiscardDialog by rememberSaveable { mutableStateOf(false) }
-
-    val hasUnsavedData = rating != 0 || comment.isNotBlank() || liked || isStudent ||
-        qualityPrice != 5f || selectedSize != TapaSize.TAPA ||
-        vegetarian || glutenFree || spicy
-
-    BackHandler(enabled = hasUnsavedData) { showDiscardDialog = true }
+    BackHandler(enabled = uiState.hasUnsavedData) {
+        viewModel.showDiscardDialog(true)
+    }
 
     val context = LocalContext.current
 
@@ -67,116 +48,80 @@ fun ReviewRoute(
     val rateTapa = stringResource(R.string.rate_tapa)
     val formCleared = stringResource(R.string.form_cleared)
 
-
     ReviewScreen(
         bar = bar.name,
         tapa = tapa,
         originalPrice = originalPrice,
-        liked = liked,
-        isStudent = isStudent,
-        finalPrice = finalPrice,
-        selectedSize = selectedSize,
-        onSizeChange = { selectedSize = it },
-        rating = rating,
-        qualityPrice = qualityPrice,
-        onQualityPriceChange = { qualityPrice = it },
-        vegetarian = vegetarian,
-        onVegetarianChange = { vegetarian = it },
-        glutenFree = glutenFree,
-        onGlutenFreeChange = { glutenFree = it },
-        spicy = spicy,
-        onSpicyChange = { spicy = it },
-        comment = comment,
-        onCommentChange = { comment = it.take(200) },
-        onLikedChange = { liked = it },
+        liked = uiState.liked,
+        isStudent = uiState.isStudent,
+        finalPrice = uiState.finalPrice,
+        selectedSize = uiState.selectedSize,
+        onSizeChange = viewModel::onSizeChange,
+        rating = uiState.rating,
+        qualityPrice = uiState.qualityPrice,
+        onQualityPriceChange = viewModel::onQualityPriceChange,
+        vegetarian = uiState.vegetarian,
+        onVegetarianChange = viewModel::onVegetarianChange,
+        glutenFree = uiState.glutenFree,
+        onGlutenFreeChange = viewModel::onGlutenFreeChange,
+        spicy = uiState.spicy,
+        onSpicyChange = viewModel::onSpicyChange,
+        comment = uiState.comment,
+        onCommentChange = viewModel::onCommentChange,
+        onLikedChange = viewModel::onLikedChange,
         onStudentChange = { checked ->
-            isStudent = checked
-            finalPrice = -1.0
+            viewModel.onStudentChange(checked)
             if (checked) {
-                showToast(
-                    text = studentReminder,
-                    context = context
-                )
+                showToast(text = studentReminder, context = context)
             }
         },
         onPublish = {
-            if (rating == 0) {
-                showToast(
-                    text = rateTapa,
-                    context = context
-                )
-            }
+            if (uiState.rating == 0) {
+                showToast(text = rateTapa, context = context)
+            } else {
+                val result = viewModel.calculateFinalPrice()
 
-            else {
-                val result = calculateFinalPrice(
-                    originalPrice = originalPrice,
-                    isStudent = isStudent,
-                    tapaSize = selectedSize
-                )
+                val resultIntent = Intent().apply {
+                    putExtra("tapaRating", uiState.rating)
+                    putExtra("tapaSize", uiState.selectedSize)
+                    putExtra("finalPrice", result)
+                }
 
-                finalPrice = result
-
-                val resultIntent = Intent()
-                resultIntent.putExtra("tapaRating", rating)
-                resultIntent.putExtra("tapaSize", selectedSize)
-                resultIntent.putExtra("finalPrice", result)
-
-                activity?.setResult(
-                    Activity.RESULT_OK,
-                    resultIntent
-                )
-
-                showToast(
-                    text = publishReview,
-                    context = context
-                )
-
+                activity?.setResult(Activity.RESULT_OK, resultIntent)
+                showToast(text = publishReview, context = context)
                 activity?.finish()
             }
         },
-        showClearDialog = showClearDialog,
-        onClearRequest = { showClearDialog = true },
+        showClearDialog = uiState.showClearDialog,
+        onClearRequest = { viewModel.showClearDialog(true) },
         onClearConfirm = {
-            showClearDialog = false
-            finalPrice = -1.0
-            liked = false
-            isStudent = false
-            selectedSize = TapaSize.TAPA
-            rating = 0
-            qualityPrice = 5f
-            vegetarian = false
-            glutenFree = false
-            spicy = false
-            comment = ""
-
+            viewModel.clearForm()
             showToast(text = formCleared, context = context)
         },
-        onClearDismiss = { showClearDialog = false },
-        onRatingChange = {
-            newRating -> rating = newRating
-        },
-        ratingComment = stringResource(mapRatingToComment(rating)),
+        onClearDismiss = { viewModel.showClearDialog(false) },
+        onRatingChange = viewModel::onRatingChange,
+        ratingComment = stringResource(mapRatingToComment(uiState.rating)),
         modifier = modifier,
         onGoBack = {
-            if (hasUnsavedData) showDiscardDialog = true else onGoBack()
+            if (uiState.hasUnsavedData) viewModel.showDiscardDialog(true) else onGoBack()
         }
     )
 
-    if (showDiscardDialog) {
+    if (uiState.showDiscardDialog) {
         AlertDialog(
-            onDismissRequest = { showDiscardDialog = false },
+            onDismissRequest = { viewModel.showDiscardDialog(false) },
             title = { Text(stringResource(R.string.discard_confirm_title)) },
             text = { Text(stringResource(R.string.discard_confirm_message)) },
             confirmButton = {
                 TextButton(onClick = {
-                    showDiscardDialog = false
+                    viewModel.showDiscardDialog(false)
                     activity?.finish()
                 }) {
                     Text(stringResource(R.string.discard_confirm))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDiscardDialog = false }) {
+                TextButton(onClick = { viewModel.showDiscardDialog(false) }) {
                     Text(stringResource(R.string.cancel))
                 }
             }
@@ -184,18 +129,6 @@ fun ReviewRoute(
     }
 }
 
-private fun calculateFinalPrice(
-    isStudent: Boolean,
-    originalPrice: Double,
-    tapaSize: TapaSize,
-): Double {
-    return calculatePrice(basePrice = originalPrice, isStudent = isStudent, tapaSize = tapaSize)
-}
-
 private fun showToast(text: String, context: Context) {
-    Toast.makeText(
-        context,
-        text,
-        Toast.LENGTH_SHORT
-    ).show()
+    Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
 }

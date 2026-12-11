@@ -1,0 +1,95 @@
+package es.dam.gastrovote.javiperez.ui.bar
+
+import android.annotation.SuppressLint
+import android.app.Application
+import android.content.Context
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import es.dam.gastrovote.javiperez.R
+import es.dam.gastrovote.javiperez.data.BarRepository
+import es.dam.gastrovote.javiperez.data.local.UserPreferences
+import es.dam.gastrovote.javiperez.domain.model.Bar
+import es.dam.gastrovote.javiperez.domain.model.TapaSize
+import es.dam.gastrovote.javiperez.utils.showNotification
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+data class BarUiState(
+    val bar: Bar? = null,
+    val totalBarsCount: Int = 0,
+    val tapaSize: TapaSize? = null,
+    val tapaRating: Int = -1,
+    val finalPrice: Double = -1.0,
+    val isFavourite: Boolean = false
+)
+
+class BarViewModel(application: Application) : AndroidViewModel(application) {
+    private val repository = BarRepository(application)
+    private val preferences = UserPreferences(application)
+
+    private val _uiState = MutableStateFlow(BarUiState())
+    val uiState: StateFlow<BarUiState> = _uiState.asStateFlow()
+
+    fun loadBar(barId: Int) {
+        viewModelScope.launch {
+            repository.loadBars(getApplication())
+            val total = repository.getBarsCount()
+            repository.getBarById(barId).collect { bar ->
+                _uiState.update { state ->
+                    state.copy(
+                        bar = bar,
+                        totalBarsCount = total,
+                        isFavourite = bar != null && bar.id in preferences.favouriteBars
+                    )
+                }
+            }
+        }
+    }
+
+    fun toggleFavourite(barId: Int) {
+        val newFav = !_uiState.value.isFavourite
+        _uiState.update { it.copy(isFavourite = newFav) }
+        preferences.favouriteBars = if (newFav) {
+            preferences.favouriteBars + barId
+        } else {
+            preferences.favouriteBars - barId
+        }
+    }
+
+    fun onReviewResult(rating: Int, size: TapaSize?, price: Double, context: Context, barId: Int) {
+        _uiState.update {
+            it.copy(
+                tapaRating = rating,
+                tapaSize = size,
+                finalPrice = price
+            )
+        }
+        val alreadyReviewed = barId in preferences.reviewedBars
+        preferences.reviewedBars = preferences.reviewedBars + barId
+        if (!alreadyReviewed && preferences.notificationsEnabled) {
+            notifyReview(context, barId, preferences.reviewedBars.size, _uiState.value.totalBarsCount)
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun notifyReview(context: Context, barId: Int, reviewed: Int, total: Int) {
+        if (reviewed == total) {
+            showNotification(
+                context,
+                context.getString(R.string.notification_route_completed),
+                "",
+                barId
+            )
+        } else {
+            showNotification(
+                context,
+                context.getString(R.string.review_pulbished),
+                context.getString(R.string.notification_review_progress, reviewed, total),
+                barId
+            )
+        }
+    }
+}

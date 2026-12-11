@@ -1,13 +1,11 @@
 package es.dam.gastrovote.javiperez.ui.bar
 
-import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.Intent.ACTION_SEND
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresPermission
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,13 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableDoubleStateOf
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -34,8 +25,6 @@ import androidx.core.content.IntentCompat
 import androidx.core.net.toUri
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.ReviewActivity
-import es.dam.gastrovote.javiperez.data.BarRepository
-import es.dam.gastrovote.javiperez.data.local.UserPreferences
 import es.dam.gastrovote.javiperez.domain.model.Bar
 import es.dam.gastrovote.javiperez.domain.model.TapaSize
 import es.dam.gastrovote.javiperez.ui.asString
@@ -46,14 +35,16 @@ import es.dam.gastrovote.javiperez.ui.components.SummaryLine
 import es.dam.gastrovote.javiperez.ui.mapRatingToComment
 import es.dam.gastrovote.javiperez.ui.review.components.TapaCard
 import es.dam.gastrovote.javiperez.utils.ConnectionType
-import es.dam.gastrovote.javiperez.utils.showNotification
 
 @Composable
 internal fun BarScreen(
+    bar: Bar,
+    uiState: BarUiState,
+    connectionType: ConnectionType,
+    onFavouriteChange: () -> Unit,
+    onReviewResult: (rating: Int, size: TapaSize?, price: Double, context: Context) -> Unit,
     modifier: Modifier = Modifier,
-    barId: Int,
-    onGoBack: () -> Unit,
-    connectionType: ConnectionType
+    onGoBack: () -> Unit = {}
 ) {
     GastroScaffold(
         modifier = modifier,
@@ -63,54 +54,33 @@ internal fun BarScreen(
         activityName = stringResource(R.string.screen_bar),
         onGoBack = onGoBack
     ) {
-        val bar = null as Bar // TODO: get the bar from the database
-        val locale = LocalConfiguration.current.locales[0] // Get the first country selected in the device
+        val locale = LocalConfiguration.current.locales[0]
         val context = LocalContext.current
-        val preferences = remember { UserPreferences(context) }
         val shareTapa = stringResource(R.string.share_tapa, bar.tapa.tapaName, bar.name)
-        var tapaSize by rememberSaveable(bar.id) { mutableStateOf<TapaSize?>(null) }
-        var tapaRating by rememberSaveable(bar.id) { mutableIntStateOf(-1) }
-        var finalPrice by rememberSaveable(bar.id) { mutableDoubleStateOf(-1.0) }
-        var isFavourite by rememberSaveable(bar.id) {
-            mutableStateOf(bar.id in preferences.favouriteBars)
-        }
 
         val launcher = rememberLauncherForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ) { result ->
-
             if (result.resultCode == Activity.RESULT_OK) {
-                tapaRating = result.data?.getIntExtra("tapaRating", -1) ?: -1
-                tapaSize = result.data?.let {
+                val tapaRating = result.data?.getIntExtra("tapaRating", -1) ?: -1
+                val tapaSize = result.data?.let {
                     IntentCompat.getSerializableExtra(it, "tapaSize", TapaSize::class.java)
                 }
-                finalPrice = result.data?.getDoubleExtra("finalPrice", -1.0) ?: -1.0
-                val alreadyReviewed = bar.id in preferences.reviewedBars
-                preferences.reviewedBars = preferences.reviewedBars + bar.id
-                if (!alreadyReviewed && preferences.notificationsEnabled) {
-                    notifyReview(context, bar.id, preferences.reviewedBars.size, 0) // Change this with a real value when data is passed from the db (is the bars size)
-                }
+                val finalPrice = result.data?.getDoubleExtra("finalPrice", -1.0) ?: -1.0
+                onReviewResult(tapaRating, tapaSize, finalPrice, context)
             }
         }
 
         TapaCard(
             tapa = bar.tapa,
-            isFavourite = isFavourite,
-            onFavouriteChange = {
-                isFavourite = !isFavourite
-                preferences.favouriteBars = if (isFavourite) {
-                    preferences.favouriteBars + bar.id
-                } else {
-                    preferences.favouriteBars - bar.id
-                }
-            },
+            isFavourite = uiState.isFavourite,
+            onFavouriteChange = onFavouriteChange,
         )
 
         Column(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-
             SummaryLine("${bar.address} - ${bar.phone}")
             SummaryLine(
                 stringResource(
@@ -121,7 +91,6 @@ internal fun BarScreen(
                     }
                 )
             )
-
 
             Column {
                 Row(
@@ -192,7 +161,7 @@ internal fun BarScreen(
 
             SectionTitle(text = stringResource(R.string.your_review))
 
-            if (tapaRating != -1 && tapaSize != null && finalPrice != -1.0) {
+            if (uiState.tapaRating != -1 && uiState.tapaSize != null && uiState.finalPrice != -1.0) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -203,21 +172,20 @@ internal fun BarScreen(
                         .padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    // !! is used when we now the values aren't null (this case is a good example)
-                    SummaryLine("${stringResource(R.string.size)}: ${tapaSize!!.asString()}")
+                    SummaryLine("${stringResource(R.string.size)}: ${uiState.tapaSize.asString()}")
                     SummaryLine(
                         "${stringResource(R.string.rating)}: " +
                                 stringResource(
                                     R.string.rating_with_comment,
-                                    tapaRating,
-                                    stringResource(mapRatingToComment(tapaRating))
+                                    uiState.tapaRating,
+                                    stringResource(mapRatingToComment(uiState.tapaRating))
                                 )
                     )
                     SummaryLine(
                         "${stringResource(R.string.summary_final_price)} ${
                             stringResource(
                                 R.string.price_format,
-                                "%.2f".format(locale, finalPrice)
+                                "%.2f".format(locale, uiState.finalPrice)
                             )
                         }"
                     )
@@ -230,29 +198,10 @@ internal fun BarScreen(
                 color = MaterialTheme.colorScheme.secondary,
                 onClick = {
                     val intent = Intent(context, ReviewActivity::class.java)
-                    intent.putExtra("BAR_ID", barId)
+                    intent.putExtra("BAR_ID", bar.id)
                     launcher.launch(intent)
                 }
             )
         }
-    }
-}
-
-@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
-private fun notifyReview(context: Context, barId: Int, reviewed: Int, total: Int) {
-    if (reviewed == total) {
-        showNotification(
-            context,
-            context.getString(R.string.notification_route_completed),
-            "",
-            barId
-        )
-    } else {
-        showNotification(
-            context,
-            context.getString(R.string.review_pulbished),
-            context.getString(R.string.notification_review_progress, reviewed, total),
-            barId
-        )
     }
 }
