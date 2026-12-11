@@ -12,6 +12,7 @@ class BarRepository(context: Context) {
     // Flow is synchronous, we use the coroutine in the .collect in the viewModel
     // So functions with Flow should not have "suspend"
     fun getBars(): Flow<List<Bar>> = dao.getBars()
+    suspend fun getBarsCount(): Int = dao.countBars()
 
     suspend fun loadBars(context: Context) {
         if (dao.countBars() == 0) {
