@@ -50,6 +50,12 @@ class ReviewViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    fun addReview(review: Review) {
+        viewModelScope.launch {
+            reviewRepository.insertReview(review)
+        }
+    }
+
     fun onSizeChange(size: TapaSize) {
         _uiState.update { it.copy(selectedSize = size) }
     }

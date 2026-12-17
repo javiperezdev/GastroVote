@@ -36,4 +36,6 @@ interface ReviewDao {
 
     @Query("SELECT COUNT(DISTINCT barId) FROM Review")
     suspend fun countReviewedBars(): Int
+    @Query("SELECT COUNT(*) FROM Review WHERE barId = :barId")
+    suspend fun countReviewsFromBar(barId: Int): Int
 }

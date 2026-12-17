@@ -17,4 +17,5 @@ class ReviewRepository(context: Context) {
     suspend fun getAverageRating(barId: Int) = dao.getAverageRating(barId)
     suspend fun getReviewedBars() = dao.getReviewedBars()
     suspend fun countReviewedBars() = dao.countReviewedBars()
+    suspend fun countReviewsFromBar(barId: Int) = dao.countReviewsFromBar(barId)
 }

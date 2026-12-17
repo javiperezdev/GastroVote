@@ -96,12 +96,15 @@ fun ReviewRoute(
                     liked = uiState.liked
                 )
 
+
+
                 val resultIntent = Intent().apply {
                     putExtra("review", review)
                 }
 
                 activity?.setResult(Activity.RESULT_OK, resultIntent)
                 showToast(text = publishReview, context = context)
+                viewModel.addReview(review)
                 activity?.finish()
             }
         },

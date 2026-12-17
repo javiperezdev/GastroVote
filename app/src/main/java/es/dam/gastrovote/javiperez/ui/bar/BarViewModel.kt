@@ -67,12 +67,7 @@ class BarViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
 
-            val reviewedBefore = reviewRepository.getReviewedBars()
-            val isFirstReview = barId !in reviewedBefore
-
-            reviewRepository.insertReview(review)
-
-            if (isFirstReview && preferences.notificationsEnabled) {
+            if ((reviewRepository.countReviewsFromBar(review.barId) == 1) && preferences.notificationsEnabled) {
                 val reviewedAfter = reviewRepository.getReviewedBars()
                 notifyReview(context, barId, reviewedAfter.size, _uiState.value.totalBarsCount)
             }

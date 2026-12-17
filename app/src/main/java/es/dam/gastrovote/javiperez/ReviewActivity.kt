@@ -16,6 +16,8 @@ class ReviewActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val barId = intent.getIntExtra("BAR_ID", 0)
+        val reviewId = intent.getIntExtra("REVIEW_ID", 0)
+
         setContent {
             GastroVoteTheme {
                 ReviewRoute(
