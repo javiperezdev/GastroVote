@@ -17,7 +17,7 @@ interface BarDao {
     @Insert
     suspend fun insertBars(bars: List<Bar>)
 
-    @Query("SELECT COUNT(*) FROM Bar")
+    @Query("SELECT COUNT(DISTINCT(id)) FROM Bar")
     suspend fun countBars(): Int
 
     @Query("UPDATE Bar SET favourite = :isFavourite WHERE id = :id")
