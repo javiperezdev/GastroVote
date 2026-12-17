@@ -24,7 +24,6 @@ import es.dam.gastrovote.javiperez.utils.ConnectionType
 class MainActivity : ComponentActivity() {
     private lateinit var preferences: UserPreferences
     private var username by mutableStateOf("")
-    private var reviewedCount by mutableIntStateOf(0)
     private var connectionType by mutableStateOf(ConnectionType.NONE)
 
     private val viewModel : HomeViewModel by viewModels()
@@ -40,18 +39,18 @@ class MainActivity : ComponentActivity() {
             GastroVoteTheme {
                 HomeScreen(
                     username = username,
-                    reviewedCount = reviewedCount,
-                    totalBars = uiState.reviewedBarsCount,
+                    reviewedBarsCount = uiState.reviewedBarsCount,
+                    totalBars = uiState.totalBars,
                     connectionType = connectionType
                 )
             }
         }
     }
-
     override fun onResume() {
         super.onResume()
         connectionType = getConnectionType(this)
         username = preferences.username
+        viewModel.loadData()
     }
 
     private fun requestNotificationPermission() {

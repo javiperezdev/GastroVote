@@ -7,8 +7,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import es.dam.gastrovote.javiperez.data.BarRepository
-import es.dam.gastrovote.javiperez.data.local.UserPreferences
 import es.dam.gastrovote.javiperez.ui.ruta.RutaScreen
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 import es.dam.gastrovote.javiperez.ui.ruta.RutaViewModel
@@ -26,7 +24,6 @@ class RutaActivity : ComponentActivity() {
                 RutaScreen(
                     bars = uiState.bars,
                     reviewedBars = uiState.reviewedBars,
-                    favouriteBars = uiState.favouriteBars,
                     onGoBack = { finish() }
                 )
             }

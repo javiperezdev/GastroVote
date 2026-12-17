@@ -16,7 +16,7 @@ internal fun HomeScreenPreview() {
     GastroVoteTheme(darkTheme = false) {
         HomeScreen(
             username = "Lucía",
-            reviewedCount = 3,
+            reviewedBarsCount = 3,
             totalBars = 8,
             connectionType = ConnectionType.WIFI
         )

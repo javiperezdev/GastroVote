@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import es.dam.gastrovote.javiperez.data.BarRepository
+import es.dam.gastrovote.javiperez.data.ReviewRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,19 +13,32 @@ import kotlinx.coroutines.launch
 
 
 data class HomeUiState(
-    val reviewedBarsCount: Int = 0
+    val reviewedBarsCount: Int = 0,
+    val totalBars: Int = 0
 )
 
 class HomeViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository = BarRepository(application)
+    private val barRepository = BarRepository(application)
+    private val reviewRepository = ReviewRepository(application)
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
 
     init {
+        loadData()
+    }
+
+    fun loadData() {
         viewModelScope.launch {
-            repository.loadBars(application)
-            _uiState.update {  it.copy(reviewedBarsCount = repository.getBarsCount()) }
+            barRepository.loadBars(getApplication())
+            val reviewed = reviewRepository.getReviewedBars().size
+            val total = barRepository.getBarsCount()
+            _uiState.update {
+                it.copy(
+                    reviewedBarsCount = reviewed,
+                    totalBars = total
+                )
+            }
         }
     }
 }
