@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.Query
 import es.dam.gastrovote.javiperez.domain.model.Bar
 import kotlinx.coroutines.flow.Flow
+
 @Dao
 interface BarDao {
     @Query("SELECT * FROM Bar")
@@ -18,4 +19,8 @@ interface BarDao {
 
     @Query("SELECT COUNT(*) FROM Bar")
     suspend fun countBars(): Int
+
+    @Query("UPDATE Bar SET favourite = :isFavourite WHERE id = :id")
+    suspend fun updateFavourite(id: Int, isFavourite: Boolean)
+
 }
