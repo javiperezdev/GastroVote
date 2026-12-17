@@ -3,6 +3,7 @@ package es.dam.gastrovote.javiperez.data.local.dao
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
 import es.dam.gastrovote.javiperez.domain.model.Bar
 import kotlinx.coroutines.flow.Flow
 
@@ -23,4 +24,7 @@ interface BarDao {
     @Query("UPDATE Bar SET favourite = :isFavourite WHERE id = :id")
     suspend fun updateFavourite(id: Int, isFavourite: Boolean)
 
+    @Transaction
+    @Query("SELECT * FROM Bar")
+    fun getBarsWithReviews(): Flow<List<Bar>>
 }
