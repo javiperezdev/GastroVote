@@ -4,8 +4,10 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import es.dam.gastrovote.javiperez.data.BarRepository
+import es.dam.gastrovote.javiperez.data.ReviewRepository
 import es.dam.gastrovote.javiperez.domain.calculatePrice
 import es.dam.gastrovote.javiperez.domain.model.Bar
+import es.dam.gastrovote.javiperez.domain.model.Review
 import es.dam.gastrovote.javiperez.domain.model.TapaSize
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,13 +37,14 @@ data class ReviewUiState(
 }
 
 class ReviewViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository = BarRepository(application)
+    private val barRepository = BarRepository(application)
+    private val reviewRepository = ReviewRepository(application)
     private val _uiState = MutableStateFlow(ReviewUiState())
     val uiState: StateFlow<ReviewUiState> = _uiState.asStateFlow()
 
     fun loadBar(barId: Int) {
         viewModelScope.launch {
-            repository.getBarById(barId).collect { bar ->
+            barRepository.getBarById(barId).collect { bar ->
                 _uiState.update { it.copy(bar = bar) }
             }
         }

@@ -30,7 +30,7 @@ internal fun BarPreview() {
             uiState = BarUiState(bar = sampleBar),
             connectionType = ConnectionType.NONE,
             onFavouriteChange = {},
-            onReviewResult = { _, _, _, _ -> },
+            onReviewResult = {},
             onGoBack = {}
         )
     }

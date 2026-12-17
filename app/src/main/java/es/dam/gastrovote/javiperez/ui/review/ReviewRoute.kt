@@ -17,7 +17,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import es.dam.gastrovote.javiperez.R
+import es.dam.gastrovote.javiperez.domain.model.Review
 import es.dam.gastrovote.javiperez.ui.mapRatingToComment
+import kotlin.Int
 
 @Composable
 fun ReviewRoute(
@@ -81,10 +83,21 @@ fun ReviewRoute(
             } else {
                 val result = viewModel.calculateFinalPrice()
 
+                val review = Review(
+                    barId = barId,
+                    size = uiState.selectedSize,
+                    finalPrice = result,
+                    rating = uiState.rating,
+                    qualityPrice = uiState.qualityPrice,
+                    vegetarian = uiState.vegetarian,
+                    glutenFree = uiState.glutenFree,
+                    spicy = uiState.spicy,
+                    comment = uiState.comment,
+                    liked = uiState.liked
+                )
+
                 val resultIntent = Intent().apply {
-                    putExtra("tapaRating", uiState.rating)
-                    putExtra("tapaSize", uiState.selectedSize)
-                    putExtra("finalPrice", result)
+                    putExtra("review", review)
                 }
 
                 activity?.setResult(Activity.RESULT_OK, resultIntent)
