@@ -5,7 +5,6 @@ data class Tapa (
     val tapaName: String,
     val description: String,
     val price: Double,
-    val rating: Int,
     val size: TapaSize = TapaSize.TAPA,
 )
 

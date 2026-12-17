@@ -11,7 +11,7 @@ import es.dam.gastrovote.javiperez.domain.model.Achievement
 import es.dam.gastrovote.javiperez.data.local.dao.BarDao
 import es.dam.gastrovote.javiperez.data.local.dao.ReviewDao
 
-@Database(entities = [Bar::class, Review::class, Achievement::class], version = 4)
+@Database(entities = [Bar::class, Review::class, Achievement::class], version = 5)
 abstract class GastroDatabase : RoomDatabase() {
     abstract fun barDao(): BarDao
     abstract fun reviewDao(): ReviewDao

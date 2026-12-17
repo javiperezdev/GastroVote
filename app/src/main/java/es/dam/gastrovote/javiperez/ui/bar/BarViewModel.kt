@@ -25,7 +25,8 @@ data class BarUiState(
     val tapaSize: TapaSize? = null,
     val tapaRating: Int = -1,
     val finalPrice: Double = -1.0,
-    val isFavourite: Boolean = false
+    val isFavourite: Boolean = false,
+    val barAverageRating: Int = 0
 )
 
 class BarViewModel(application: Application) : AndroidViewModel(application) {
@@ -36,6 +37,7 @@ class BarViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(BarUiState())
     val uiState: StateFlow<BarUiState> = _uiState.asStateFlow()
 
+
     fun loadBar(barId: Int) {
         viewModelScope.launch {
             val total = repository.getBarsCount()
@@ -44,12 +46,19 @@ class BarViewModel(application: Application) : AndroidViewModel(application) {
                     state.copy(
                         bar = bar,
                         totalBarsCount = total,
-                        isFavourite = bar!!.favourite
+                        isFavourite = bar?.favourite ?: false,
                     )
                 }
             }
         }
+
+        viewModelScope.launch {
+            reviewRepository.getAverageRating(barId).collect { avgRating ->
+                _uiState.update { it.copy(barAverageRating = avgRating)}
+            }
+        }
     }
+
 
     fun toggleFavourite(bar: Bar) {
         viewModelScope.launch {

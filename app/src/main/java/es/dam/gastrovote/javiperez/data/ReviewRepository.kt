@@ -14,7 +14,7 @@ class ReviewRepository(context: Context) {
     suspend fun getReviewById(id: Int) = dao.getReviewById(id)
     fun getReviews(): Flow<List<Review>> = dao.getReviews()
     fun getReviewsByBar(barId: Int): Flow<List<Review>> = dao.getReviewsByBar(barId)
-    suspend fun getAverageRating(barId: Int) = dao.getAverageRating(barId)
+    fun getAverageRating(barId: Int): Flow<Int> = dao.getAverageRating(barId)
     suspend fun getReviewedBars() = dao.getReviewedBars()
     suspend fun countReviewedBars() = dao.countReviewedBars()
     suspend fun countReviewsFromBar(barId: Int) = dao.countReviewsFromBar(barId)

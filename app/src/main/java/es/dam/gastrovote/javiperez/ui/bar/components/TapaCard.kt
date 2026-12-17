@@ -1,4 +1,4 @@
-package es.dam.gastrovote.javiperez.ui.review.components
+package es.dam.gastrovote.javiperez.ui.bar.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -23,9 +23,10 @@ import androidx.compose.ui.unit.sp
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.domain.model.Tapa
 import es.dam.gastrovote.javiperez.ui.components.GastroCard
+import es.dam.gastrovote.javiperez.ui.review.components.StarRow
 
 @Composable
-internal fun TapaCard(tapa: Tapa, isFavourite: Boolean, onFavouriteChange: () -> Unit) {
+internal fun TapaCard(rating: Int, tapa: Tapa, isFavourite: Boolean, onFavouriteChange: () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     val tapaPrice = "%.2f".format(locale, tapa.price)
 
@@ -85,10 +86,19 @@ internal fun TapaCard(tapa: Tapa, isFavourite: Boolean, onFavouriteChange: () ->
                     horizontalAlignment = Alignment.End,
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                    StarRow(
-                        rating = tapa.rating,
-                        starSize = 18.sp
-                    )
+                    if (rating == 0) {
+                        Text(
+                            text = stringResource(R.string.not_rated),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    else {
+                        StarRow(
+                            rating = rating,
+                            starSize = 18.sp
+                        )
+                    }
                 }
             }
         }

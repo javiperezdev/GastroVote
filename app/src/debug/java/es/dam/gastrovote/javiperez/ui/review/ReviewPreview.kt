@@ -17,7 +17,6 @@ private fun ReviewScreenPreview() {
         tapaName = "Marinera murciana",
         description = "Rosquilla crujiente con ensaladilla rusa y una anchoa.",
         price = 3.50,
-        rating = 5
     )
     GastroVoteTheme(darkTheme = false) {
         ReviewScreen(

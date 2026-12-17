@@ -18,7 +18,6 @@ internal fun BarPreview() {
             tapaName = "Marinera murciana",
             description = "Rosquilla crujiente con ensaladilla rusa y una anchoa.",
             price = 3.50,
-            rating = 4
         ),
         phone = "+34 968 21 45 67",
         address = "Calle Mayor, 12, 30001 Murcia",

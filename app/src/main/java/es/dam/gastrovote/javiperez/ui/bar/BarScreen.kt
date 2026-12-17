@@ -1,7 +1,6 @@
 package es.dam.gastrovote.javiperez.ui.bar
 
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.content.Intent.ACTION_SEND
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -27,14 +26,13 @@ import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.ReviewActivity
 import es.dam.gastrovote.javiperez.domain.model.Bar
 import es.dam.gastrovote.javiperez.domain.model.Review
-import es.dam.gastrovote.javiperez.domain.model.TapaSize
 import es.dam.gastrovote.javiperez.ui.asString
+import es.dam.gastrovote.javiperez.ui.bar.components.TapaCard
 import es.dam.gastrovote.javiperez.ui.components.GastroButton
 import es.dam.gastrovote.javiperez.ui.components.GastroScaffold
 import es.dam.gastrovote.javiperez.ui.components.SectionTitle
 import es.dam.gastrovote.javiperez.ui.components.SummaryLine
 import es.dam.gastrovote.javiperez.ui.mapRatingToComment
-import es.dam.gastrovote.javiperez.ui.review.components.TapaCard
 import es.dam.gastrovote.javiperez.utils.ConnectionType
 
 @Composable
@@ -76,6 +74,7 @@ internal fun BarScreen(
             tapa = bar.tapa,
             isFavourite = uiState.isFavourite,
             onFavouriteChange = onFavouriteChange,
+            rating = uiState.barAverageRating
         )
 
         Column(

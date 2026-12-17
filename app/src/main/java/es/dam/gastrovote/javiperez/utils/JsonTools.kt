@@ -18,7 +18,6 @@ internal fun getJsonBars(context: Context): List<Bar> {
                 tapaName = tapaObj.getString("name"),
                 description = tapaObj.getString("description"),
                 price = tapaObj.getDouble("price"),
-                rating = tapaObj.getInt("rating"),
             ),
             phone = o.getString("phone"),
             address = o.getString("address"),

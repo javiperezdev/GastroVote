@@ -29,7 +29,7 @@ interface ReviewDao {
     fun getReviewsByBar(barId: Int): Flow<List<Review>>
 
     @Query("SELECT AVG(rating) FROM Review WHERE barId = :barId")
-    suspend fun getAverageRating(barId: Int): Double?
+    fun getAverageRating(barId: Int): Flow<Int>
 
     @Query("SELECT DISTINCT barId FROM Review")
     suspend fun getReviewedBars(): List<Int>

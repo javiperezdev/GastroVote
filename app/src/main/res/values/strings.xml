@@ -115,4 +115,5 @@
     <string name="achievement_3_description">Marca 3 bares como favoritos.</string>
     <string name="achievement_4_name">Ruta completada</string>
     <string name="achievement_4_description">Reseña los 8 bares de la ruta.</string>
+    <string name="not_rated">Sin valorar</string>
 </resources>
