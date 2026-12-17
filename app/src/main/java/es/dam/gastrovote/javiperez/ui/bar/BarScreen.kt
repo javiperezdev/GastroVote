@@ -26,6 +26,7 @@ import androidx.core.net.toUri
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.ReviewActivity
 import es.dam.gastrovote.javiperez.domain.model.Bar
+import es.dam.gastrovote.javiperez.domain.model.Review
 import es.dam.gastrovote.javiperez.domain.model.TapaSize
 import es.dam.gastrovote.javiperez.ui.asString
 import es.dam.gastrovote.javiperez.ui.components.GastroButton
@@ -42,7 +43,7 @@ internal fun BarScreen(
     uiState: BarUiState,
     connectionType: ConnectionType,
     onFavouriteChange: () -> Unit,
-    onReviewResult: (rating: Int, size: TapaSize?, price: Double, context: Context) -> Unit,
+    onReviewResult: (review: Review) -> Unit,
     modifier: Modifier = Modifier,
     onGoBack: () -> Unit = {}
 ) {
@@ -62,12 +63,12 @@ internal fun BarScreen(
             ActivityResultContracts.StartActivityForResult()
         ) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
-                val tapaRating = result.data?.getIntExtra("tapaRating", -1) ?: -1
-                val tapaSize = result.data?.let {
-                    IntentCompat.getSerializableExtra(it, "tapaSize", TapaSize::class.java)
+                val review = result.data?.let {
+                    IntentCompat.getSerializableExtra(it, "review", Review::class.java)
                 }
-                val finalPrice = result.data?.getDoubleExtra("finalPrice", -1.0) ?: -1.0
-                onReviewResult(tapaRating, tapaSize, finalPrice, context)
+                if (review != null) {
+                    onReviewResult(review)
+                }
             }
         }
 

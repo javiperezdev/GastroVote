@@ -38,7 +38,7 @@ import es.dam.gastrovote.javiperez.utils.ConnectionType
 @Composable
 internal fun HomeScreen(
     username: String,
-    reviewedCount: Int,
+    reviewedBarsCount: Int,
     totalBars: Int,
     connectionType: ConnectionType,
     modifier: Modifier = Modifier
@@ -113,7 +113,7 @@ internal fun HomeScreen(
             color = MaterialTheme.colorScheme.onSurface
         )
 
-        RouteProgress(reviewedBars = reviewedCount, totalBars = totalBars)
+        RouteProgress(reviewedBars = reviewedBarsCount, totalBars = totalBars)
 
 
         Row(

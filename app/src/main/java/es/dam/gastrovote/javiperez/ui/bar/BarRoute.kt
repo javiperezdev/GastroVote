@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import es.dam.gastrovote.javiperez.utils.ConnectionType
 
@@ -19,6 +20,7 @@ fun BarRoute(
         viewModel.loadBar(barId)
     }
 
+    val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val bar = uiState.bar ?: return
 
@@ -26,9 +28,9 @@ fun BarRoute(
         bar = bar,
         uiState = uiState,
         connectionType = connectionType,
-        onFavouriteChange = { viewModel.toggleFavourite(bar.id) },
-        onReviewResult = { rating, size, price, context ->
-            viewModel.onReviewResult(rating, size, price, context, bar.id)
+        onFavouriteChange = { viewModel.toggleFavourite(bar) },
+        onReviewResult = { review ->
+            viewModel.onReviewResult(review = review, context = context, barId = bar.id)
         },
         onGoBack = onGoBack,
         modifier = modifier

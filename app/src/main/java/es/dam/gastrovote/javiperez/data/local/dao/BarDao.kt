@@ -3,8 +3,10 @@ package es.dam.gastrovote.javiperez.data.local.dao
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
 import es.dam.gastrovote.javiperez.domain.model.Bar
 import kotlinx.coroutines.flow.Flow
+
 @Dao
 interface BarDao {
     @Query("SELECT * FROM Bar")
@@ -16,6 +18,13 @@ interface BarDao {
     @Insert
     suspend fun insertBars(bars: List<Bar>)
 
-    @Query("SELECT COUNT(*) FROM Bar")
+    @Query("SELECT COUNT(DISTINCT(id)) FROM Bar")
     suspend fun countBars(): Int
+
+    @Query("UPDATE Bar SET favourite = :isFavourite WHERE id = :id")
+    suspend fun updateFavourite(id: Int, isFavourite: Boolean)
+
+    @Transaction
+    @Query("SELECT * FROM Bar")
+    fun getBarsWithReviews(): Flow<List<Bar>>
 }

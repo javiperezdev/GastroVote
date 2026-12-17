@@ -7,8 +7,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.data.BarRepository
+import es.dam.gastrovote.javiperez.data.ReviewRepository
 import es.dam.gastrovote.javiperez.data.local.UserPreferences
 import es.dam.gastrovote.javiperez.domain.model.Bar
+import es.dam.gastrovote.javiperez.domain.model.Review
 import es.dam.gastrovote.javiperez.domain.model.TapaSize
 import es.dam.gastrovote.javiperez.utils.showNotification
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,6 +30,7 @@ data class BarUiState(
 
 class BarViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = BarRepository(application)
+    private val reviewRepository = ReviewRepository(application)
     private val preferences = UserPreferences(application)
 
     private val _uiState = MutableStateFlow(BarUiState())
@@ -35,42 +38,44 @@ class BarViewModel(application: Application) : AndroidViewModel(application) {
 
     fun loadBar(barId: Int) {
         viewModelScope.launch {
-            repository.loadBars(getApplication())
             val total = repository.getBarsCount()
             repository.getBarById(barId).collect { bar ->
                 _uiState.update { state ->
                     state.copy(
                         bar = bar,
                         totalBarsCount = total,
-                        isFavourite = bar != null && bar.id in preferences.favouriteBars
+                        isFavourite = bar!!.favourite
                     )
                 }
             }
         }
     }
 
-    fun toggleFavourite(barId: Int) {
-        val newFav = !_uiState.value.isFavourite
-        _uiState.update { it.copy(isFavourite = newFav) }
-        preferences.favouriteBars = if (newFav) {
-            preferences.favouriteBars + barId
-        } else {
-            preferences.favouriteBars - barId
+    fun toggleFavourite(bar: Bar) {
+        viewModelScope.launch {
+            repository.updateFavourite(bar.id, !bar.favourite)
         }
     }
 
-    fun onReviewResult(rating: Int, size: TapaSize?, price: Double, context: Context, barId: Int) {
-        _uiState.update {
-            it.copy(
-                tapaRating = rating,
-                tapaSize = size,
-                finalPrice = price
-            )
-        }
-        val alreadyReviewed = barId in preferences.reviewedBars
-        preferences.reviewedBars = preferences.reviewedBars + barId
-        if (!alreadyReviewed && preferences.notificationsEnabled) {
-            notifyReview(context, barId, preferences.reviewedBars.size, _uiState.value.totalBarsCount)
+    fun onReviewResult(review: Review, context: Context, barId: Int) {
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    tapaRating = review.rating,
+                    tapaSize = review.size,
+                    finalPrice = review.finalPrice
+                )
+            }
+
+            val reviewedBefore = reviewRepository.getReviewedBars()
+            val isFirstReview = barId !in reviewedBefore
+
+            reviewRepository.insertReview(review)
+
+            if (isFirstReview && preferences.notificationsEnabled) {
+                val reviewedAfter = reviewRepository.getReviewedBars()
+                notifyReview(context, barId, reviewedAfter.size, _uiState.value.totalBarsCount)
+            }
         }
     }
 

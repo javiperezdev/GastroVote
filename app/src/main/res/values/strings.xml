@@ -107,4 +107,12 @@
     <string name="notification_channel_name">Notificaciones</string>
     <string name="notification_review_progress">Llevas %1$d de %2$d bares</string>
     <string name="notification_route_completed">¡Ruta completada!</string>
+    <string name="achievement_1_name">Primer bocado</string>
+    <string name="achievement_1_description">Publica tu primera reseña.</string>
+    <string name="achievement_2_name">Crítico gastronómico</string>
+    <string name="achievement_2_description">Reseña 3 bares distintos.</string>
+    <string name="achievement_3_name">Corazón tapero</string>
+    <string name="achievement_3_description">Marca 3 bares como favoritos.</string>
+    <string name="achievement_4_name">Ruta completada</string>
+    <string name="achievement_4_description">Reseña los 8 bares de la ruta.</string>
 </resources>

@@ -107,4 +107,12 @@
     <string name="notification_channel_name">Notifications</string>
     <string name="notification_review_progress">You\'ve reviewed %1$d of %2$d bars</string>
     <string name="notification_route_completed">Ruta completed!</string>
+    <string name="achievement_1_name">First bite</string>
+    <string name="achievement_1_description">Publish your first review.</string>
+    <string name="achievement_2_name">Food critic</string>
+    <string name="achievement_2_description">Review 3 different bars.</string>
+    <string name="achievement_3_name">Tapa lover</string>
+    <string name="achievement_3_description">Mark 3 bars as favourites.</string>
+    <string name="achievement_4_name">Route completed</string>
+    <string name="achievement_4_description">Review all 8 bars on the route.</string>
 </resources>
