@@ -5,11 +5,14 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import es.dam.gastrovote.javiperez.domain.model.Bar
+import es.dam.gastrovote.javiperez.domain.model.Review
 import es.dam.gastrovote.javiperez.data.local.dao.BarDao
+import es.dam.gastrovote.javiperez.data.local.dao.ReviewDao
 
-@Database(entities = [Bar::class], version = 2)
+@Database(entities = [Bar::class, Review::class], version = 3)
 abstract class GastroDatabase : RoomDatabase() {
     abstract fun barDao(): BarDao
+    abstract fun reviewDao(): ReviewDao
     companion object {
         @Volatile
         private var instance: GastroDatabase? = null
