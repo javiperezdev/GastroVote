@@ -2,8 +2,8 @@ package es.dam.gastrovote.javiperez.ui.home
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import es.dam.gastrovote.javiperez.data.PreviewData
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
-import es.dam.gastrovote.javiperez.utils.ConnectionType
 
 
 @Preview(
@@ -15,10 +15,10 @@ import es.dam.gastrovote.javiperez.utils.ConnectionType
 internal fun HomeScreenPreview() {
     GastroVoteTheme(darkTheme = false) {
         HomeScreen(
-            username = "Lucía",
-            reviewedBarsCount = 3,
-            totalBars = 8,
-            connectionType = ConnectionType.WIFI
+            username = PreviewData.username,
+            reviewedBarsCount = PreviewData.reviewedBarsCount,
+            totalBars = PreviewData.totalBars,
+            connectionType = PreviewData.connectionType
         )
     }
 }

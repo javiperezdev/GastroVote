@@ -2,7 +2,7 @@ package es.dam.gastrovote.javiperez.ui.review
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import es.dam.gastrovote.javiperez.domain.model.Tapa
+import es.dam.gastrovote.javiperez.data.PreviewData
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 
 @Preview(
@@ -12,17 +12,12 @@ import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 )
 @Composable
 private fun ReviewScreenPreview() {
-    val tapa = Tapa(
-        tapaId = 1,
-        tapaName = "Marinera murciana",
-        description = "Rosquilla crujiente con ensaladilla rusa y una anchoa.",
-        price = 3.50,
-    )
+    val tapa = PreviewData.tapa
     GastroVoteTheme(darkTheme = false) {
         ReviewScreen(
-            bar = "La Taberna del Puerto",
+            bar = PreviewData.bar.name,
             tapa = tapa,
-            originalPrice = 3.50,
+            originalPrice = tapa.price,
             liked = false,
             isStudent = false,
             finalPrice = -1.0,
