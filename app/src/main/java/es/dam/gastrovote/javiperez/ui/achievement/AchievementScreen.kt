@@ -27,8 +27,7 @@ import es.dam.gastrovote.javiperez.domain.model.Achievement
 import es.dam.gastrovote.javiperez.ui.achievement.components.AchievementBadge
 import es.dam.gastrovote.javiperez.ui.components.GastroCard
 import es.dam.gastrovote.javiperez.ui.components.GastroScaffold
-import java.text.DateFormat
-import java.util.Date
+import es.dam.gastrovote.javiperez.utils.millisToDateString
 
 @Composable
 internal fun AchievementScreen(
@@ -104,8 +103,7 @@ internal fun AchievementContent(
                         Text(
                             text = if (achievement.unlocked && achievement.date > 0) {
                                 remember(achievement.date) {
-                                    DateFormat.getDateInstance(DateFormat.SHORT)
-                                        .format(Date(achievement.date))
+                                    millisToDateString(achievement.date)
                                 }
                             } else {
                                 stringResource(R.string.achievement_pending)

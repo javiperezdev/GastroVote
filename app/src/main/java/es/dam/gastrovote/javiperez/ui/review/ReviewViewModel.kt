@@ -50,9 +50,32 @@ class ReviewViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun addReview(review: Review) {
+    fun loadReview(reviewId: Int) {
         viewModelScope.launch {
-            reviewRepository.insertReview(review)
+            val review = reviewRepository.getReviewById(reviewId) ?: return@launch
+            _uiState.update {
+                it.copy(
+                    finalPrice = review.finalPrice,
+                    liked = review.liked,
+                    selectedSize = review.size,
+                    rating = review.rating,
+                    qualityPrice = review.qualityPrice,
+                    vegetarian = review.vegetarian,
+                    glutenFree = review.glutenFree,
+                    spicy = review.spicy,
+                    comment = review.comment
+                )
+            }
+        }
+    }
+
+    fun saveReview(review: Review) {
+        viewModelScope.launch {
+            if (review.id == 0) {
+                reviewRepository.insertReview(review)
+            } else {
+                reviewRepository.updateReview(review)
+            }
         }
     }
 

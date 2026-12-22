@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import es.dam.gastrovote.javiperez.MyReviewActivity
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.RutaActivity
 import es.dam.gastrovote.javiperez.SettingsActivity
@@ -75,6 +76,13 @@ internal fun HomeScreen(
         topBarHasOptions = true,
         activityName = stringResource(R.string.screen_home),
         moreOptions = { dismiss ->
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.screen_my_reviews)) },
+                onClick = {
+                    dismiss()
+                    context.startActivity(Intent(context, MyReviewActivity::class.java))
+                }
+            )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.screen_settings)) },
                 onClick = {

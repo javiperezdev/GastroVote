@@ -10,7 +10,7 @@ class ReviewRepository(context: Context) {
 
     suspend fun insertReview(review: Review) = dao.insertReview(review)
     suspend fun updateReview(review: Review) = dao.updateReview(review)
-    suspend fun deleteReview(review: Review) = dao.deleteReview(review)
+    suspend fun deleteReview(reviewId: Int) = dao.deleteReview(reviewId)
     suspend fun getReviewById(id: Int) = dao.getReviewById(id)
     fun getReviews(): Flow<List<Review>> = dao.getReviews()
     fun getReviewsByBar(barId: Int): Flow<List<Review>> = dao.getReviewsByBar(barId)

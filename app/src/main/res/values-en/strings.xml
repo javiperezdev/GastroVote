@@ -117,5 +117,10 @@
     <string name="achievement_4_description">Review all 8 bars on the route.</string>
     <string name="achievement_pending">Pending</string>
     <string name="screen_achievements">My achievements</string>
+    <string name="screen_my_reviews">My reviews</string>
+    <string name="filter_by_bar">Filter by bar</string>
+    <string name="all_bars">All bars</string>
+    <string name="edit">Edit</string>
+    <string name="remove">Remove</string>
     <string name="not_rated">Not rated</string>
 </resources>

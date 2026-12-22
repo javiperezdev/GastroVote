@@ -10,5 +10,5 @@ data class Achievement (
     val name: String,
     val description: String,
     val unlocked: Boolean = false,
-    val date: Long = 0 // When the achievement it's unlocked date is setted
+    val date: Long = 0 // When the achievement it's unlocked date is set
 )

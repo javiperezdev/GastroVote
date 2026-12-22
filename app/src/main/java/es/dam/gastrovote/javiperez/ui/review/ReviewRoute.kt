@@ -26,10 +26,12 @@ fun ReviewRoute(
     barId: Int,
     viewModel: ReviewViewModel,
     modifier: Modifier = Modifier,
-    onGoBack: () -> Unit = {},
+    reviewId: Int = 0,
+    onGoBack: () -> Unit = {}
 ) {
-    LaunchedEffect(barId) { // Only executes once and when barId changes
+    LaunchedEffect(barId, reviewId) { // Only executes once and when barId or reviewId changes
         viewModel.loadBar(barId)
+        if (reviewId != 0) viewModel.loadReview(reviewId)
     }
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -84,6 +86,7 @@ fun ReviewRoute(
                 val result = viewModel.calculateFinalPrice()
 
                 val review = Review(
+                    id = reviewId,
                     barId = barId,
                     size = uiState.selectedSize,
                     finalPrice = result,
@@ -104,7 +107,7 @@ fun ReviewRoute(
 
                 activity?.setResult(Activity.RESULT_OK, resultIntent)
                 showToast(text = publishReview, context = context)
-                viewModel.addReview(review)
+                viewModel.saveReview(review)
                 activity?.finish()
             }
         },

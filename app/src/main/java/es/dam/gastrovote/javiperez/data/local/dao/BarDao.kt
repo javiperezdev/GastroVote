@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
 import es.dam.gastrovote.javiperez.domain.model.Bar
+import es.dam.gastrovote.javiperez.domain.model.BarWithReviews
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -26,5 +27,5 @@ interface BarDao {
 
     @Transaction
     @Query("SELECT * FROM Bar")
-    fun getBarsWithReviews(): Flow<List<Bar>>
+    fun getBarsWithReviews(): Flow<List<BarWithReviews>>
 }

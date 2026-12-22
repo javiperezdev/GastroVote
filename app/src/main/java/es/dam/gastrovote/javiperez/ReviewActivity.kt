@@ -23,6 +23,7 @@ class ReviewActivity : ComponentActivity() {
                 ReviewRoute(
                     barId = barId,
                     viewModel = viewModel,
+                    reviewId = reviewId,
                     onGoBack = { finish() }
                 )
             }

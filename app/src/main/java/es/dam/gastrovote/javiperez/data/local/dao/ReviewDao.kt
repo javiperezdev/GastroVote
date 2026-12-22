@@ -1,7 +1,6 @@
 package es.dam.gastrovote.javiperez.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
@@ -16,8 +15,8 @@ interface ReviewDao {
     @Update
     suspend fun updateReview(review: Review)
 
-    @Delete
-    suspend fun deleteReview(review: Review)
+    @Query("DELETE FROM Review WHERE id = :reviewId")
+    suspend fun deleteReview(reviewId: Int)
 
     @Query("SELECT * FROM Review WHERE id = :id")
     suspend fun getReviewById(id: Int): Review?
