@@ -44,8 +44,8 @@ class ReviewViewModel(application: Application) : AndroidViewModel(application) 
 
     fun loadBar(barId: Int) {
         viewModelScope.launch {
-            barRepository.getBarById(barId).collect { bar ->
-                _uiState.update { it.copy(bar = bar) }
+            barRepository.getBarById(barId).collect { barWithReview ->
+                _uiState.update { it.copy(bar = barWithReview?.bar) }
             }
         }
     }

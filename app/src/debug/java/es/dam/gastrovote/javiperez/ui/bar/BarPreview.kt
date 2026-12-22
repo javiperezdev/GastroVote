@@ -9,11 +9,10 @@ import es.dam.gastrovote.javiperez.utils.ConnectionType
 @Preview
 @Composable
 internal fun BarPreview() {
-    val sampleBar = PreviewData.bar
     GastroVoteTheme {
         BarScreen(
-            bar = sampleBar,
-            uiState = BarUiState(bar = sampleBar),
+            barWithReviews = PreviewData.barWithReviews,
+            uiState = BarUiState(barWithReview = PreviewData.barWithReviews),
             connectionType = ConnectionType.NONE,
             onFavouriteChange = {},
             onReviewResult = {},

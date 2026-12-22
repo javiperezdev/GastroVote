@@ -10,6 +10,7 @@ import es.dam.gastrovote.javiperez.data.BarRepository
 import es.dam.gastrovote.javiperez.data.ReviewRepository
 import es.dam.gastrovote.javiperez.data.local.UserPreferences
 import es.dam.gastrovote.javiperez.domain.model.Bar
+import es.dam.gastrovote.javiperez.domain.model.BarWithReviews
 import es.dam.gastrovote.javiperez.domain.model.Review
 import es.dam.gastrovote.javiperez.domain.model.TapaSize
 import es.dam.gastrovote.javiperez.utils.showNotification
@@ -20,7 +21,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class BarUiState(
-    val bar: Bar? = null,
+    val barWithReview: BarWithReviews? = null,
     val totalBarsCount: Int = 0,
     val tapaSize: TapaSize? = null,
     val tapaRating: Int = -1,
@@ -41,12 +42,12 @@ class BarViewModel(application: Application) : AndroidViewModel(application) {
     fun loadBar(barId: Int) {
         viewModelScope.launch {
             val total = repository.getBarsCount()
-            repository.getBarById(barId).collect { bar ->
+            repository.getBarById(barId).collect { barWithReview ->
                 _uiState.update { state ->
                     state.copy(
-                        bar = bar,
+                        barWithReview = barWithReview,
                         totalBarsCount = total,
-                        isFavourite = bar?.favourite ?: false,
+                        isFavourite = barWithReview?.bar?.favourite ?: false,
                     )
                 }
             }

@@ -22,15 +22,15 @@ fun BarRoute(
 
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val bar = uiState.bar ?: return
+    val barWithReview = uiState.barWithReview ?: return
 
     BarScreen(
-        bar = bar,
+        barWithReviews = barWithReview,
         uiState = uiState,
         connectionType = connectionType,
-        onFavouriteChange = { viewModel.toggleFavourite(bar) },
+        onFavouriteChange = { viewModel.toggleFavourite(barWithReview.bar) },
         onReviewResult = { review ->
-            viewModel.onReviewResult(review = review, context = context, barId = bar.id)
+            viewModel.onReviewResult(review = review, context = context, barId = barWithReview.bar.id)
         },
         onGoBack = onGoBack,
         modifier = modifier

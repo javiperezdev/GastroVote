@@ -13,8 +13,9 @@ interface BarDao {
     @Query("SELECT * FROM Bar")
     fun getBars(): Flow<List<Bar>>
 
+    @Transaction
     @Query("SELECT * FROM Bar WHERE id = :id")
-    fun getBarById(id: Int): Flow<Bar?>
+    fun getBarById(id: Int): Flow<BarWithReviews?>
 
     @Insert
     suspend fun insertBars(bars: List<Bar>)

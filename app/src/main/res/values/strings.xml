@@ -41,6 +41,7 @@
     <string name="average_rating">Puntuación media %1$s</string>
     <string name="favourite">Favorito</string>
     <string name="your_review">Tu reseña</string>
+    <string name="reviews">Reseñas</string>
     <string name="size">Tamaño</string>
     <string name="size_tapa">Tapa</string>
     <string name="size_half">Media ración</string>
