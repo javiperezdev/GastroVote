@@ -13,6 +13,9 @@ interface BarDao {
     @Query("SELECT * FROM Bar")
     fun getBars(): Flow<List<Bar>>
 
+    @Query("SELECT * FROM BAR WHERE favourite = 1")
+    fun getFavouriteBars(): Flow<List<Bar>>
+
     @Transaction
     @Query("SELECT * FROM Bar WHERE id = :id")
     fun getBarById(id: Int): Flow<BarWithReviews?>

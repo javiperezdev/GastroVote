@@ -21,6 +21,8 @@ class BarRepository(context: Context) {
     suspend fun getBarsCount(): Int = dao.countBars()
     suspend fun updateFavourite(id: Int, isFavourite: Boolean) = dao.updateFavourite(id, isFavourite)
 
+    fun getFavouriteBars(): Flow<List<Bar>> = dao.getFavouriteBars()
+
     suspend fun loadBars(context: Context) {
         database.withTransaction {
             if (dao.countBars() == 0) {

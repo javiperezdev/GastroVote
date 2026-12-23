@@ -118,6 +118,7 @@
     <string name="achievement_pending">Pending</string>
     <string name="screen_achievements">My achievements</string>
     <string name="screen_my_reviews">My reviews</string>
+    <string name="screen_favourite">Favourites</string>
     <string name="filter_by_bar">Filter by bar</string>
     <string name="all_bars">All bars</string>
     <string name="edit">Edit</string>
