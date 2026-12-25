@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import es.dam.gastrovote.javiperez.ui.achievement.components.AchievementUnlockedDialog
 import es.dam.gastrovote.javiperez.ui.myreview.MyReviewScreen
 import es.dam.gastrovote.javiperez.ui.myreview.MyReviewViewModel
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
@@ -40,6 +41,13 @@ class MyReviewActivity : ComponentActivity() {
                         }
                     }
                 )
+
+                uiState.newAchievements.firstOrNull()?.let { achievement ->
+                    AchievementUnlockedDialog(
+                        achievement = achievement,
+                        onDismiss = viewModel::dismissAchievement
+                    )
+                }
             }
         }
     }

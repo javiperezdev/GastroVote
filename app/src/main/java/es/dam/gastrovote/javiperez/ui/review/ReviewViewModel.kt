@@ -3,9 +3,11 @@ package es.dam.gastrovote.javiperez.ui.review
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import es.dam.gastrovote.javiperez.data.AchievementRepository
 import es.dam.gastrovote.javiperez.data.BarRepository
 import es.dam.gastrovote.javiperez.data.ReviewRepository
 import es.dam.gastrovote.javiperez.domain.calculatePrice
+import es.dam.gastrovote.javiperez.domain.model.Achievement
 import es.dam.gastrovote.javiperez.domain.model.Bar
 import es.dam.gastrovote.javiperez.domain.model.Review
 import es.dam.gastrovote.javiperez.domain.model.TapaSize
@@ -28,7 +30,9 @@ data class ReviewUiState(
     val spicy: Boolean = false,
     val comment: String = "",
     val showClearDialog: Boolean = false,
-    val showDiscardDialog: Boolean = false
+    val showDiscardDialog: Boolean = false,
+    val reviewSaved: Boolean = false,
+    val newAchievements: List<Achievement> = emptyList()
 ) {
     val hasUnsavedData: Boolean
         get() = rating != 0 || comment.isNotBlank() || liked || isStudent ||
@@ -39,6 +43,7 @@ data class ReviewUiState(
 class ReviewViewModel(application: Application) : AndroidViewModel(application) {
     private val barRepository = BarRepository(application)
     private val reviewRepository = ReviewRepository(application)
+    private val achievementRepository = AchievementRepository(application)
     private val _uiState = MutableStateFlow(ReviewUiState())
     val uiState: StateFlow<ReviewUiState> = _uiState.asStateFlow()
 
@@ -76,7 +81,13 @@ class ReviewViewModel(application: Application) : AndroidViewModel(application) 
             } else {
                 reviewRepository.updateReview(review)
             }
+            val unlocked = achievementRepository.checkAchievements()
+            _uiState.update { it.copy(reviewSaved = true, newAchievements = unlocked) }
         }
+    }
+
+    fun dismissAchievement() {
+        _uiState.update { it.copy(newAchievements = it.newAchievements.drop(1)) }
     }
 
     fun onSizeChange(size: TapaSize) {

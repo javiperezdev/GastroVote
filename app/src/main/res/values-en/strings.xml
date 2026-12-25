@@ -116,6 +116,8 @@
     <string name="achievement_4_name">Route completed</string>
     <string name="achievement_4_description">Review all 8 bars on the route.</string>
     <string name="achievement_pending">Pending</string>
+    <string name="achievement_unlocked_title">Achievement unlocked!</string>
+    <string name="achievement_unlocked_ok">Great</string>
     <string name="screen_achievements">My achievements</string>
     <string name="screen_my_reviews">My reviews</string>
     <string name="screen_favourite">Favourites</string>

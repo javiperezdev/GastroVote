@@ -35,7 +35,8 @@ internal fun AchievementScreen(
     viewModel: AchievementViewModel,
     modifier: Modifier = Modifier
 ) {
-    val achievements by viewModel.achievements.collectAsState(initial = emptyList())
+    val achievements by viewModel.achievements.collectAsState()
+
     AchievementContent(achievements = achievements, onGoBack = onGoBack, modifier = modifier)
 }
 

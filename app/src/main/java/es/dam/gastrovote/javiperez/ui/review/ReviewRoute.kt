@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.domain.model.Review
+import es.dam.gastrovote.javiperez.ui.achievement.components.AchievementUnlockedDialog
 import es.dam.gastrovote.javiperez.ui.mapRatingToComment
 import kotlin.Int
 
@@ -43,6 +44,12 @@ fun ReviewRoute(
 
     BackHandler(enabled = uiState.hasUnsavedData) {
         viewModel.showDiscardDialog(true)
+    }
+
+    LaunchedEffect(uiState.reviewSaved, uiState.newAchievements) {
+        if (uiState.reviewSaved && uiState.newAchievements.isEmpty()) {
+            activity?.finish()
+        }
     }
 
     val context = LocalContext.current
@@ -108,7 +115,6 @@ fun ReviewRoute(
                 activity?.setResult(Activity.RESULT_OK, resultIntent)
                 showToast(text = publishReview, context = context)
                 viewModel.saveReview(review)
-                activity?.finish()
             }
         },
         showClearDialog = uiState.showClearDialog,
@@ -125,6 +131,13 @@ fun ReviewRoute(
             if (uiState.hasUnsavedData) viewModel.showDiscardDialog(true) else onGoBack()
         }
     )
+
+    uiState.newAchievements.firstOrNull()?.let { achievement ->
+        AchievementUnlockedDialog(
+            achievement = achievement,
+            onDismiss = viewModel::dismissAchievement
+        )
+    }
 
     if (uiState.showDiscardDialog) {
         AlertDialog(

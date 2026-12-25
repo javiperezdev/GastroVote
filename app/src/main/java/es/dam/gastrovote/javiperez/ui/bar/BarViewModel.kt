@@ -6,9 +6,11 @@ import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import es.dam.gastrovote.javiperez.R
+import es.dam.gastrovote.javiperez.data.AchievementRepository
 import es.dam.gastrovote.javiperez.data.BarRepository
 import es.dam.gastrovote.javiperez.data.ReviewRepository
 import es.dam.gastrovote.javiperez.data.local.UserPreferences
+import es.dam.gastrovote.javiperez.domain.model.Achievement
 import es.dam.gastrovote.javiperez.domain.model.Bar
 import es.dam.gastrovote.javiperez.domain.model.BarWithReviews
 import es.dam.gastrovote.javiperez.domain.model.Review
@@ -27,12 +29,14 @@ data class BarUiState(
     val tapaRating: Int = -1,
     val finalPrice: Double = -1.0,
     val isFavourite: Boolean = false,
-    val barAverageRating: Int = 0
+    val barAverageRating: Int = 0,
+    val newAchievements: List<Achievement> = emptyList()
 )
 
 class BarViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = BarRepository(application)
     private val reviewRepository = ReviewRepository(application)
+    private val achievementRepository = AchievementRepository(application)
     private val preferences = UserPreferences(application)
 
     private val _uiState = MutableStateFlow(BarUiState())
@@ -64,7 +68,13 @@ class BarViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleFavourite(bar: Bar) {
         viewModelScope.launch {
             repository.updateFavourite(bar.id, !bar.favourite)
+            val unlocked = achievementRepository.checkAchievements()
+            _uiState.update { it.copy(newAchievements = unlocked) }
         }
+    }
+
+    fun dismissAchievement() {
+        _uiState.update { it.copy(newAchievements = it.newAchievements.drop(1)) }
     }
 
     fun onReviewResult(review: Review, context: Context, barId: Int) {

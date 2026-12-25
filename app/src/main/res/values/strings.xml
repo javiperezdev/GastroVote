@@ -117,6 +117,8 @@
     <string name="achievement_4_name">Ruta completada</string>
     <string name="achievement_4_description">Reseña los 8 bares de la ruta.</string>
     <string name="achievement_pending">Pendiente</string>
+    <string name="achievement_unlocked_title">¡Logro desbloqueado!</string>
+    <string name="achievement_unlocked_ok">Genial</string>
     <string name="screen_achievements">Mis logros</string>
     <string name="screen_my_reviews">Mis reseñas</string>
     <string name="screen_favourite">Favoritos</string>

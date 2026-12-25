@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import es.dam.gastrovote.javiperez.ui.achievement.components.AchievementUnlockedDialog
 import es.dam.gastrovote.javiperez.utils.ConnectionType
 
 @Composable
@@ -35,4 +36,11 @@ fun BarRoute(
         onGoBack = onGoBack,
         modifier = modifier
     )
+
+    uiState.newAchievements.firstOrNull()?.let { achievement ->
+        AchievementUnlockedDialog(
+            achievement = achievement,
+            onDismiss = viewModel::dismissAchievement
+        )
+    }
 }

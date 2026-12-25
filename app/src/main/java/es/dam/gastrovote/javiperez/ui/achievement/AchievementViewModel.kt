@@ -22,7 +22,7 @@ class AchievementViewModel(application: Application) : AndroidViewModel(applicat
 
     init {
         viewModelScope.launch {
-            achievementRepository.loadAchievements()
+            achievementRepository.checkAchievements()
         }
     }
 }

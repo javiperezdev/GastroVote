@@ -33,7 +33,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     fun loadData() {
         viewModelScope.launch {
             barRepository.loadBars(getApplication())
-            achievementRepository.loadAchievements()
+            achievementRepository.checkAchievements()
             val reviewed = reviewRepository.getReviewedBars().size
             val total = barRepository.getBarsCount()
             _uiState.update {
