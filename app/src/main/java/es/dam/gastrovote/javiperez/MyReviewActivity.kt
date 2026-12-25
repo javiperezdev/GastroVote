@@ -24,6 +24,7 @@ class MyReviewActivity : ComponentActivity() {
                 MyReviewScreen(
                     barsWithReviews = uiState.barsWithReviews,
                     onDeleteReview = viewModel::deleteReview,
+                    onGoBack = { finish() },
                     onEditReview = { reviewId ->
                         val barId = uiState.barsWithReviews
                             .firstOrNull { barWithReviews ->

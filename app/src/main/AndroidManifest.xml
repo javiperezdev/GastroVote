@@ -61,6 +61,14 @@
             android:name=".MyReviewActivity"
             android:exported="false"
             />
+        <activity
+            android:name=".FavouriteActivity"
+            android:exported="false"
+            />
+        <activity
+            android:name=".AchievementActivity"
+            android:exported="false"
+            />
     </application>
 
 </manifest>

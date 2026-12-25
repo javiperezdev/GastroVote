@@ -27,6 +27,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import es.dam.gastrovote.javiperez.AchievementActivity
+import es.dam.gastrovote.javiperez.FavouriteActivity
 import es.dam.gastrovote.javiperez.MyReviewActivity
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.RutaActivity
@@ -81,6 +83,20 @@ internal fun HomeScreen(
                 onClick = {
                     dismiss()
                     context.startActivity(Intent(context, MyReviewActivity::class.java))
+                }
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.screen_favourite)) },
+                onClick = {
+                    dismiss()
+                    context.startActivity(Intent(context, FavouriteActivity::class.java))
+                }
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.screen_achievements)) },
+                onClick = {
+                    dismiss()
+                    context.startActivity(Intent(context, AchievementActivity::class.java))
                 }
             )
             DropdownMenuItem(

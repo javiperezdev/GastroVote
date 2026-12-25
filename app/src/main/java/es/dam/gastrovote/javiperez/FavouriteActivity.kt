@@ -22,7 +22,7 @@ class FavouriteActivity : ComponentActivity() {
             GastroVoteTheme {
                 FavouriteScreen(
                     bars = bars,
-                    onGoBack = { this.finish() }
+                    onGoBack = { finish() }
                 )
             }
         }

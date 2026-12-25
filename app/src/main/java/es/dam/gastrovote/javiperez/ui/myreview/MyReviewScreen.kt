@@ -47,14 +47,17 @@ import es.dam.gastrovote.javiperez.utils.millisToDateString
 internal fun MyReviewScreen(
     barsWithReviews: List<BarWithReviews>,
     onDeleteReview : (reviewId: Int) -> Unit,
-    onEditReview : (reviewId: Int) -> Unit
+    onEditReview : (reviewId: Int) -> Unit,
+    onGoBack: () -> Unit = {}
 ) {
     var isMenuOpened by rememberSaveable { mutableStateOf(false) }
     var currentBar: Bar? by rememberSaveable { mutableStateOf(null) }
 
     GastroScaffold(
         activityName = stringResource(R.string.screen_my_reviews),
-        showBanner = false
+        showBanner = false,
+        topBarHasBackArrow = true,
+        onGoBack = onGoBack
     ) {
         ExposedDropdownMenuBox(
             expanded = isMenuOpened,
