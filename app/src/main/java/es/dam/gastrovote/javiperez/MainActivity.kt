@@ -9,7 +9,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.app.ActivityCompat
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -19,6 +18,7 @@ import es.dam.gastrovote.javiperez.ui.home.HomeViewModel
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
 import es.dam.gastrovote.javiperez.utils.getConnectionType
 import es.dam.gastrovote.javiperez.utils.ConnectionType
+import es.dam.gastrovote.javiperez.worker.WorkerReminder
 
 
 class MainActivity : ComponentActivity() {
@@ -34,6 +34,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         requestNotificationPermission()
         preferences = UserPreferences(this)
+        WorkerReminder.schedule(this)
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             GastroVoteTheme {

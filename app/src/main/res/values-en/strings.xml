@@ -107,6 +107,7 @@
     <string name="notification_channel_name">Notifications</string>
     <string name="notification_review_progress">You\'ve reviewed %1$d of %2$d bars</string>
     <string name="notification_route_completed">Ruta completed!</string>
+    <string name="notification_daily_reminder">You still have %1$d bars left on the route. Keep going!</string>
     <string name="achievement_1_name">First bite</string>
     <string name="achievement_1_description">Publish your first review.</string>
     <string name="achievement_2_name">Food critic</string>

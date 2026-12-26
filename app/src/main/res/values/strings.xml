@@ -108,6 +108,7 @@
     <string name="notification_channel_name">Notificaciones</string>
     <string name="notification_review_progress">Llevas %1$d de %2$d bares</string>
     <string name="notification_route_completed">¡Ruta completada!</string>
+    <string name="notification_daily_reminder">Te quedan %1$d bares de la ruta. ¡Ánimo!</string>
     <string name="achievement_1_name">Primer bocado</string>
     <string name="achievement_1_description">Publica tu primera reseña.</string>
     <string name="achievement_2_name">Crítico gastronómico</string>
