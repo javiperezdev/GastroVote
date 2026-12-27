@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.domain.model.Bar
 import es.dam.gastrovote.javiperez.ui.components.GastroScaffold
+import es.dam.gastrovote.javiperez.ui.components.RouteProgress
 import es.dam.gastrovote.javiperez.ui.ruta.components.BarCard
 
 @Composable
@@ -18,7 +19,7 @@ internal fun RutaScreen(
     bars: List<Bar>,
     modifier: Modifier = Modifier,
     reviewedBars: List<Int> = emptyList(),
-    onGoBack: () -> Unit
+    onGoBack: () -> Unit,
 ) {
     GastroScaffold(
         modifier = modifier,
@@ -27,6 +28,8 @@ internal fun RutaScreen(
         activityName = stringResource(R.string.screen_ruta),
         onGoBack = onGoBack
     ) {
+        RouteProgress(reviewedBars = reviewedBars.size, totalBars = bars.size)
+
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(8.dp)
