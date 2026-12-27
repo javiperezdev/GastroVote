@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenu
@@ -20,6 +21,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,6 +54,7 @@ internal fun MyReviewScreen(
 ) {
     var isMenuOpened by rememberSaveable { mutableStateOf(false) }
     var currentBar: Bar? by rememberSaveable { mutableStateOf(null) }
+    var pendingDeleteId by rememberSaveable { mutableStateOf(0) }
 
     GastroScaffold(
         activityName = stringResource(R.string.screen_my_reviews),
@@ -163,7 +166,7 @@ internal fun MyReviewScreen(
                                                 stringResource(R.string.remove)
                                             )
                                         },
-                                        onClick = { onDeleteReview(review.id) }
+                                        onClick = { pendingDeleteId = review.id }
                                     )
                                 }
                             }
@@ -195,6 +198,27 @@ internal fun MyReviewScreen(
                 }
             }
         }
+    }
+
+    if (pendingDeleteId != 0) {
+        AlertDialog(
+            onDismissRequest = { pendingDeleteId = 0 },
+            title = { Text(stringResource(R.string.delete_review_confirm_title)) },
+            text = { Text(stringResource(R.string.delete_review_confirm_message)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    onDeleteReview(pendingDeleteId)
+                    pendingDeleteId = 0
+                }) {
+                    Text(stringResource(R.string.remove))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDeleteId = 0 }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
     }
 }
 

@@ -17,6 +17,8 @@
     <string name="discard_confirm_message">All entered data will be lost.</string>
     <string name="discard_confirm">Discard</string>
     <string name="cancel">Cancel</string>
+    <string name="delete_review_confirm_title">Delete the review?</string>
+    <string name="delete_review_confirm_message">This action cannot be undone.</string>
     <string name="post_review">Post review</string>
     <string name="student_discount">Student discount (10%)</string>
     <string name="resume">Final prices will appear here</string>
