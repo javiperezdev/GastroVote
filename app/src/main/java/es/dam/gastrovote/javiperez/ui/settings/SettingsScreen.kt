@@ -3,6 +3,7 @@ package es.dam.gastrovote.javiperez.ui.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -12,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.ui.components.FieldLabel
+import es.dam.gastrovote.javiperez.ui.components.GastroButton
 import es.dam.gastrovote.javiperez.ui.components.GastroScaffold
 import es.dam.gastrovote.javiperez.ui.components.GastroSwitch
 import es.dam.gastrovote.javiperez.ui.components.gastroOutlinedTextFieldColors
@@ -22,6 +24,7 @@ internal fun SettingsScreen(
     notificationsEnabled: Boolean,
     onUsernameChange: (String) -> Unit,
     onNotificationsChange: (Boolean) -> Unit,
+    onTestReminder: () -> Unit,
     onGoBack: () -> Unit = {}
 ) {
     GastroScaffold(
@@ -56,5 +59,12 @@ internal fun SettingsScreen(
                 onCheckedChange = onNotificationsChange
             )
         }
+
+        GastroButton(
+            buttonContent = stringResource(R.string.try_reminder),
+            onClick = onTestReminder,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }

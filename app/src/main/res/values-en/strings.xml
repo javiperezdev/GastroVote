@@ -90,6 +90,7 @@
     <string name="username">Username</string>
     <string name="turn_off_notifications">Turn off notifications</string>
     <string name="turn_on_notifications">Turn on notifications</string>
+    <string name="try_reminder">Try reminder</string>
     <string name="back">Back</string>
     <string name="more_options">More options</string>
     <string name="screen_home">Home</string>

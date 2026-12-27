@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
@@ -54,6 +55,11 @@ class WorkerReminder(
                 ExistingPeriodicWorkPolicy.KEEP,
                 request
             )
+        }
+
+        fun runNow(context: Context) {
+            WorkManager.getInstance(context)
+                .enqueue(OneTimeWorkRequestBuilder<WorkerReminder>().build())
         }
     }
 }

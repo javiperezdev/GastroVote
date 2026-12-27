@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import es.dam.gastrovote.javiperez.data.local.UserPreferences
 import es.dam.gastrovote.javiperez.ui.settings.SettingsScreen
 import es.dam.gastrovote.javiperez.ui.theme.GastroVoteTheme
+import es.dam.gastrovote.javiperez.worker.WorkerReminder
 
 class SettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,6 +34,7 @@ class SettingsActivity : ComponentActivity() {
                         notificationsEnabled = it
                         preferences.notificationsEnabled = it
                     },
+                    onTestReminder = { WorkerReminder.runNow(this) },
                     onGoBack = { finish() }
                 )
             }
