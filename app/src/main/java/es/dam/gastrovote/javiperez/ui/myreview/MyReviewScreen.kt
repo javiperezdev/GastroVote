@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.domain.model.Bar
 import es.dam.gastrovote.javiperez.domain.model.BarWithReviews
+import es.dam.gastrovote.javiperez.ui.asString
 import es.dam.gastrovote.javiperez.ui.components.FieldLabel
 import es.dam.gastrovote.javiperez.ui.components.GastroCard
 import es.dam.gastrovote.javiperez.ui.components.GastroScaffold
@@ -184,7 +185,7 @@ internal fun MyReviewScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             FieldLabel(
-                                "${review.size} - ${
+                                "${review.size.asString()} - ${
                                     stringResource(
                                         R.string.price_format,
                                         review.finalPrice

@@ -24,9 +24,10 @@ import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.domain.model.Tapa
 import es.dam.gastrovote.javiperez.ui.components.GastroCard
 import es.dam.gastrovote.javiperez.ui.review.components.StarRow
+import kotlin.math.roundToInt
 
 @Composable
-internal fun TapaCard(rating: Int, tapa: Tapa, isFavourite: Boolean, onFavouriteChange: () -> Unit) {
+internal fun TapaCard(rating: Double?, tapa: Tapa, isFavourite: Boolean, onFavouriteChange: () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     val tapaPrice = "%.2f".format(locale, tapa.price)
 
@@ -86,7 +87,7 @@ internal fun TapaCard(rating: Int, tapa: Tapa, isFavourite: Boolean, onFavourite
                     horizontalAlignment = Alignment.End,
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                    if (rating == 0) {
+                    if (rating == null) {
                         Text(
                             text = stringResource(R.string.not_rated),
                             style = MaterialTheme.typography.bodyMedium,
@@ -95,8 +96,16 @@ internal fun TapaCard(rating: Int, tapa: Tapa, isFavourite: Boolean, onFavourite
                     }
                     else {
                         StarRow(
-                            rating = rating,
+                            rating = rating.roundToInt(),
                             starSize = 18.sp
+                        )
+                        Text(
+                            text = stringResource(
+                                R.string.average_rating,
+                                "%.1f".format(locale, rating)
+                            ),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }

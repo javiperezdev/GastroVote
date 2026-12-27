@@ -16,6 +16,8 @@ import kotlinx.coroutines.launch
 data class RutaUiState(
     val bars: List<Bar> = emptyList(),
     val reviewedBars: List<Int> = emptyList(),
+    val reviewedBarsCount: Int = 0,
+    val averageRatings: Map<Int, Double> = emptyMap(),
 )
 class RutaViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = BarRepository(application)
@@ -27,8 +29,20 @@ class RutaViewModel(application: Application) : AndroidViewModel(application) {
     init {
         viewModelScope.launch {
             repository.loadBars(application)
-            repository.getBars().collect { bars ->
-                _uiState.update { it.copy(bars = bars) }
+            repository.getBarsWithReviews().collect { barsWithReviews ->
+                _uiState.update {
+                    it.copy(
+                        bars = barsWithReviews.map { barWithReviews -> barWithReviews.bar },
+                        averageRatings = barsWithReviews.associate { barWithReviews ->
+                            val reviews = barWithReviews.reviews
+                            barWithReviews.bar.id to if (reviews.isEmpty()) {
+                                0.0
+                            } else {
+                                reviews.map { review -> review.rating }.average()
+                            }
+                        }
+                    )
+                }
             }
         }
 
@@ -39,7 +53,8 @@ class RutaViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             _uiState.update {
                 it.copy(
-                    reviewedBars = reviewRepository.getReviewedBars()
+                    reviewedBars = reviewRepository.getReviewedBars(),
+                    reviewedBarsCount = reviewRepository.countReviewedBars()
                 )
             }
         }

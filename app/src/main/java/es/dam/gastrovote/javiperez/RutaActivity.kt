@@ -24,6 +24,8 @@ class RutaActivity : ComponentActivity() {
                 RutaScreen(
                     bars = uiState.bars,
                     reviewedBars = uiState.reviewedBars,
+                    reviewedBarsCount = uiState.reviewedBarsCount,
+                    averageRatings = uiState.averageRatings,
                     onGoBack = { finish() },
                 )
             }

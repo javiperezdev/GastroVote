@@ -19,6 +19,8 @@ internal fun RutaScreen(
     bars: List<Bar>,
     modifier: Modifier = Modifier,
     reviewedBars: List<Int> = emptyList(),
+    reviewedBarsCount: Int = reviewedBars.size,
+    averageRatings: Map<Int, Double> = emptyMap(),
     onGoBack: () -> Unit,
 ) {
     GastroScaffold(
@@ -28,7 +30,7 @@ internal fun RutaScreen(
         activityName = stringResource(R.string.screen_ruta),
         onGoBack = onGoBack
     ) {
-        RouteProgress(reviewedBars = reviewedBars.size, totalBars = bars.size)
+        RouteProgress(reviewedBars = reviewedBarsCount, totalBars = bars.size)
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -39,6 +41,7 @@ internal fun RutaScreen(
                     bar = bar,
                     isFavourite = bar.favourite,
                     isReviewed = bar.id in reviewedBars,
+                    averageRating = averageRatings[bar.id],
                 )
             }
         }

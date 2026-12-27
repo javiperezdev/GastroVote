@@ -29,7 +29,7 @@ data class BarUiState(
     val tapaRating: Int = -1,
     val finalPrice: Double = -1.0,
     val isFavourite: Boolean = false,
-    val barAverageRating: Int = 0,
+    val barAverageRating: Double? = null,
     val newAchievements: List<Achievement> = emptyList()
 )
 
@@ -88,8 +88,8 @@ class BarViewModel(application: Application) : AndroidViewModel(application) {
             }
 
             if ((reviewRepository.countReviewsFromBar(review.barId) == 1) && preferences.notificationsEnabled) {
-                val reviewedAfter = reviewRepository.getReviewedBars()
-                notifyReview(context, barId, reviewedAfter.size, _uiState.value.totalBarsCount)
+                val reviewedAfter = reviewRepository.countReviewedBars()
+                notifyReview(context, barId, reviewedAfter, _uiState.value.totalBarsCount)
             }
         }
     }
