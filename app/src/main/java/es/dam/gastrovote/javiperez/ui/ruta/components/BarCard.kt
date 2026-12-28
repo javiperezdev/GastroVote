@@ -21,12 +21,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import es.dam.gastrovote.javiperez.BarActivity
 import es.dam.gastrovote.javiperez.R
 import es.dam.gastrovote.javiperez.domain.model.Bar
 import es.dam.gastrovote.javiperez.ui.components.GastroCard
 import es.dam.gastrovote.javiperez.ui.components.SummaryLine
+import es.dam.gastrovote.javiperez.ui.review.components.StarRow
 import kotlin.jvm.java
+import kotlin.math.roundToInt
 
 @Composable
 internal fun BarCard(
@@ -98,17 +101,9 @@ internal fun BarCard(
                 )
 
                 if (averageRating != null) {
-                    Text(
-                        text = if (averageRating > 0.0) {
-                            stringResource(
-                                R.string.average_rating,
-                                "%.1f".format(locale, averageRating)
-                            )
-                        } else {
-                            stringResource(R.string.not_rated)
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    StarRow(
+                        rating = averageRating.roundToInt(),
+                        starSize = 18.sp
                     )
                 }
             }

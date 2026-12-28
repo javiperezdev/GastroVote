@@ -1,32 +1,51 @@
 # GastroVote
 
-Android app to rate the tapas of the *"Ruta de la tapa"*: browse the route bar by bar, open each bar's detail, write and return a review, and open other apps (phone, browser, maps, share). It also offers a top-bar menu, sends notifications and remembers your name, progress and favourites even after the app is closed.
+Android app to explore and rate the tapas of the Murcia *Ruta de la tapa*: browse the 8 bars on the route, open each bar's detail, publish and edit reviews, check average ratings, save favourites, unlock achievements and receive a daily reminder to finish the route. All the data is stored in a local Room database, so reviews, favourites, progress and achievements survive after closing the app.
+
+- ignore [ENTREGA3.md](ENTREGA3.md) (just for academic purposes).
 
 ## 📦 Technologies
 
 * Kotlin
 * Jetpack Compose (Material 3)
+* Room + KSP
+* Kotlin Coroutines + Flow / StateFlow
+* Lifecycle ViewModel
+* WorkManager
 * Gradle (Kotlin DSL)
 * JUnit 4
 
-## 🖥 Screens
-
-| Activity | Content |
-|---|---|
-| `MainActivity` (Home) | Banner, greeting with the user's name, route progress, connection status and a **View the route** button. |
-| `RutaActivity` (Route) | The 8 bars of the catalogue, each with its name, its tapa and a ✓ mark if already reviewed. |
-| `BarActivity` (Bar detail) | Tapa, description, price, rating and ♥; address and phone; your last review; **Write a review** and the four implicit-intent buttons. |
-| `ReviewActivity` (Review) | The "Your review" form with its price calculation; publishing returns the review to the detail. |
-| `SettingsActivity` (Settings) | The user's name and a Switch to enable/disable notifications. |
-
 ## 🦄 Features
 
-* **Navigation and data passing**: explicit intents with extras, review returned with `ActivityResultLauncher` + `setResult()`, discard confirmation on back.
-* **Implicit intents**: call (`ACTION_DIAL`), web (`ACTION_VIEW`), map (`ACTION_VIEW` with `geo:`), share (`ACTION_SEND`), each guarded with `resolveActivity()` and `<queries>`.
-* **Top bar and menu** on every screen; home menu with Settings, About and Share.
-* **State and preferences**: form survives rotation; `SharedPreferences` store name, notifications, reviewed bars and favourites.
-* **Notifications**: own channel, `POST_NOTIFICATIONS` runtime permission (Android 13+), review-progress and route-completed notifications.
-* **Connectivity**: `ConnectivityManager` detects Wi-Fi / mobile data / no connection and disables the Web button offline.
+Here's what you can do with GastroVote:
+
+* **Browse the route**: the 8 bars are shown in a `LazyColumn` with name, tapa, price, average rating shown as stars (empty stars when unrated), ✓ if reviewed and ♥ if favourite.
+
+* **Open a bar**: each card opens its detail screen with the tapa, description, price, average rating, favourite button, address, phone and all the reviews for that bar.
+
+* **Write and edit reviews**: fill in size, rating, quality-price, tags and comment, and see the final price calculated live. The same screen creates a new review or edits an existing one when it receives its id.
+
+* **Manage your reviews**: see all your reviews from newest to oldest in a `LazyColumn`, filter them by bar with an `ExposedDropdownMenuBox`, and edit or delete them from each card's menu. Deleting asks for confirmation.
+
+* **Save favourites**: mark bars with ♥ from the bar detail and check them later on the Favourites screen, which reuses the route card.
+
+* **Unlock achievements**: four achievements are checked after publishing/deleting reviews and marking favourites, and displayed in a 2-column `LazyVerticalGrid` with their unlock date.
+
+* **Get a daily reminder**: WorkManager schedules a daily periodic job with `KEEP` policy and `setRequiresBatteryNotLow(true)` that notifies how many bars are left. A button in Settings runs it once for testing.
+
+* **Configure your profile**: set your username and enable/disable notifications in Settings. SharedPreferences is used only for these two settings.
+
+Under the hood:
+
+* **Room persistence**: `Bar`, `Review` and `Achievement` tables, a Singleton `GastroDatabase`, and the `BarWithReviews` relation with `@Embedded`, `@Relation` and `@Transaction`. No `allowMainThreadQueries()`.
+
+* **Layered architecture**: Compose screens observe `StateFlow` from their `ViewModel`; ViewModels call repositories; repositories are the only layer that knows the DAOs. Suspend functions handle writes and `Flow` handles reactive queries.
+
+* **Queries**: average rating with `AVG`, reviewed bars count with `COUNT(DISTINCT barId)`, and an initial load of 8 bars from `assets/bars.json` plus 4 pending achievements when the database is empty.
+
+* **Navigation and intents**: explicit intents with extras and `ActivityResultLauncher`, plus implicit intents for call, web, maps and share, each guarded with `resolveActivity()` and `<queries>`.
+
+* **Connectivity and notifications**: `ConnectivityManager` shows Wi-Fi/mobile/no connection and disables the Web button offline. Notifications use the `gastrovote_reviews` channel and request `POST_NOTIFICATIONS` on Android 13+.
 
 ## 🚦 Running the Project
 
@@ -34,16 +53,54 @@ Android app to rate the tapas of the *"Ruta de la tapa"*: browse the route bar b
 
 2. Open the project in **Android Studio** (it uses the Gradle wrapper).
 
-3. Build:
+3. Build the debug app:
 
    ```bash
    ./gradlew assembleDebug
    ```
 
-4. Run on an emulator or device (Android 7.0 / API 24 or higher).
+4. Run on an emulator or device with Android 7.0 / API 24 or higher.
+
+5. Run the unit tests:
+
+   ```bash
+   ./gradlew testDebugUnitTest
+   ```
 
 ## 🍿 Screenshots
 
-| Home | Route | Bar detail | Review |
-|---|---|---|---|
-| ![Home](docs/screens/home.png) | ![Route](docs/screens/ruta.png) | ![Bar detail](docs/screens/bar.png) | ![Review](docs/screens/review.png) |
+### Home
+
+<img src="docs/screens/home.png" width="280" alt="Home">
+
+### Route
+
+<img src="docs/screens/ruta.png" width="280" alt="Route">
+
+### Bar detail
+
+<img src="docs/screens/bar.png" width="280" alt="Bar detail">
+
+### New / edit review
+
+<img src="docs/screens/review.png" width="280" alt="Review">
+
+### My reviews
+
+<img src="docs/screens/my_reviews.png" width="280" alt="My reviews">
+
+### Favourites
+
+<img src="docs/screens/favourites.png" width="280" alt="Favourites">
+
+### Achievements
+
+<img src="docs/screens/achievements.png" width="280" alt="Achievements">
+
+### Settings
+
+<img src="docs/screens/settings.png" width="280" alt="Settings">
+
+### About
+
+<img src="docs/screens/about.png" width="280" alt="About">
